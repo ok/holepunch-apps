@@ -1,0 +1,59 @@
+# Adding or changing a listing
+
+The easy way is the form at [hpa.zsapping.net/submit](https://hpa.zsapping.net/submit/). This page is for people, and agents, who would rather open a pull request.
+
+## What can be listed
+
+Any app, tool or service a person can get and run that uses at least one module from the Pear, Bare or Hypercore stack. It does not have to ship as a `pear://` link, and it does not have to be open source. Libraries are not apps.
+
+You should be the author, or have the author's say-so.
+
+## Add a listing
+
+1. Create a folder `apps/<slug>/`. The slug is lower-case letters, digits and hyphens, 40 characters at most.
+2. Add `app.yml`:
+
+```yaml
+name: "Orchard Notes"
+tagline: "Shared notebooks that sync between your devices without a server."
+description: |
+  Optional. Plain paragraphs, 1,200 characters at most.
+  `code` spans are the only formatting.
+category: productivity          # communication, ai, games, family, media, productivity, developer-tools, tools, other
+platforms: [desktop, ios]       # desktop, ios, android, terminal, web
+pear: pear://your-app-link      # give `pear`, `get`, or both
+get:
+  - label: "App Store"
+    url: https://apps.apple.com/app/your-app
+source: https://github.com/you/orchard-notes   # optional
+website: https://example.com                   # optional
+license: Apache-2.0                            # optional, SPDX id
+built_with: [hyperswarm, autobase, corestore]  # modules from the stack, as named on npm
+maintainers: [your-github-name]                # who looks after this listing
+added: "2026-12-21"                            # today's date, quoted
+```
+
+3. Optionally add images to the same folder:
+   - `icon.png` (or `.webp`, `.svg`): square, 512 px, 100 KB at most.
+   - `screenshot-1.png` to `screenshot-4.png` (or `.jpg`, `.webp`): 300 KB each at most.
+4. Run `npm ci && npm run validate`.
+5. Open a pull request. You get a preview link of your page, and a maintainer reviews and merges it.
+
+The exact rules are in [`schema/app.schema.json`](schema/app.schema.json).
+
+## Change or remove a listing
+
+Edit or delete the files in your folder and open a pull request. If you are named in the listing's `maintainers`, the pull request is labelled "owner update".
+
+## Claim a listing the registry added
+
+Some listings carry `claimed: false`: the registry added them from public information. If one is yours, open a pull request that adds `maintainers`, corrects anything that is wrong, and removes the `claimed` line. If you would rather not be listed, open an issue and it will be removed.
+
+## What the review looks for
+
+- The app really uses the stack, as `built_with` says.
+- The tagline says plainly what the app does.
+- The links lead to the app.
+- The submitter is the author, or has their say-so.
+
+The review does not audit an app's code.
