@@ -1,0 +1,58 @@
+# Turns a "Submit an app" issue into a pull request. It never merges anything:
+# every pull request waits for a maintainer's approval (see .github/CODEOWNERS).
+name: Submission
+on:
+  issues:
+    types: [opened, edited, reopened]
+permissions: {}
+concurrency:
+  group: submission-${{ github.event.issue.number }}
+  cancel-in-progress: true
+jobs:
+  listing:
+    if: github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'submission')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.issue.number }}
+      COMMENT_FILE: ${{ runner.temp }}/comment.md
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # The issue is untrusted text. It reaches the script through the environment only, never through the shell.
+      - id: listing
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: node scripts/issue-to-listing.mjs
+      - name: Open or update the pull request
+        if: steps.listing.outputs.ok == 'true'
+        env:
+          SLUG: ${{ steps.listing.outputs.slug }}
+          NAME: ${{ steps.listing.outputs.name }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          branch="submission/issue-$NUMBER"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add "apps/$SLUG"
+          git commit -m "Add $NAME" -m "Submitted by @$AUTHOR in #$NUMBER."
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$branch" --base "${{ github.event.repository.default_branch }}" --title "Add $NAME" \
+              --body "New listing submitted by @$AUTHOR. Closes #$NUMBER.
+
+          The automatic checks passed when this was opened. Netlify adds a preview of the page below; review it before approving."
+          fi
+          gh pr list --head "$branch" --state open --json url --jq '"\nPull request: " + .[0].url' >> "$COMMENT_FILE"
+      - name: Tell the author
+        run: gh issue comment "$NUMBER" --body-file "$COMMENT_FILE" --edit-last --create-if-none

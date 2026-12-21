@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Submit with the guided form
+    url: https://hpa.zsapping.net/submit/
+    about: The form on the site fills this in for you, and can take the details from your AI agent.
