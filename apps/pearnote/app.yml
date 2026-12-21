@@ -1,0 +1,20 @@
+name: "PearNote"
+tagline: "Private, peer-to-peer notes for phones and computers."
+description: |
+  A notes app for quick writing: many small notes, fast search, checklists and tags. Notes stay on your own phones and computers and go straight between them. Share a single note with someone only if you want to.
+author: "PeerLoom LLC"
+category: productivity
+platforms: [desktop, android]
+get:
+  - label: "Zapstore"
+    url: https://zapstore.dev/apps/com.peerloom.pearnote
+  - label: "GitHub releases"
+    url: https://github.com/peerloomllc/pearnote/releases
+source: https://github.com/peerloomllc/pearnote
+website: https://peerloomllc.com/pearnote/
+license: MIT
+built_with: [autobase, hyperswarm, hypercore, corestore, hyperbee, hyperblobs, hyperdht, blind-peering, protomux, react-native-bare-kit]
+added: "2026-12-21"
+# Added by the registry from public information. The author can claim it by
+# opening a pull request that sets `maintainers` and removes this line.
+claimed: false

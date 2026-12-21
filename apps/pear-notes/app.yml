@@ -1,0 +1,24 @@
+name: "Pear Notes"
+tagline: "Encrypted notes that sync straight between your devices, with on-device AI."
+author: "AmreshVs"
+category: productivity
+platforms: [desktop, ios, android]
+get:
+  - label: "App Store"
+    url: https://apps.apple.com/us/app/pear-notes-private-ai-sync/id6803172019
+  - label: "Google Play"
+    url: https://play.google.com/store/apps/details?id=com.amreshvs.pearnotes
+  - label: "Mac App Store"
+    url: https://apps.apple.com/app/pear-notes-private-ai-sync/id6803519182
+  - label: "Microsoft Store"
+    url: https://apps.microsoft.com/detail/9plcvqthftqj
+  - label: "Linux, on GitHub"
+    url: https://github.com/AmreshVs/pear-notes-desktop/releases/latest
+source: https://github.com/AmreshVs/pear-notes-core
+website: https://amreshvs.github.io/pear-notes/
+license: PolyForm-Strict-1.0.0
+built_with: [autobase, hyperswarm, hypercore, corestore, hyperbee, hyperdrive, hyperdb, blind-pairing, protomux, pear-pipe]
+added: "2026-12-21"
+# Added by the registry from public information. The author can claim it by
+# opening a pull request that sets `maintainers` and removes this line.
+claimed: false

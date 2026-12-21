@@ -1,0 +1,19 @@
+name: "PearChess"
+tagline: "Peer-to-peer chess, with every move kept in a signed log."
+description: |
+  Host a room to get an invite key, or paste a friend's key to join; the two of you connect directly over an encrypted stream. Full chess rules, clocks from blitz to classical, chat, draw offers and rematches.
+
+  Every move is appended to a local log that is copied between the players, so the game record does not depend on a server.
+author: "TrojanZA"
+category: games
+platforms: [desktop]
+get:
+  - label: "Source on GitHub"
+    url: https://github.com/TrojanZA/PearChess
+source: https://github.com/TrojanZA/PearChess
+license: Apache-2.0
+built_with: [pear-runtime, hyperswarm, corestore, hypercore, hypercore-crypto, b4a]
+added: "2026-12-21"
+# Added by the registry from public information. The author can claim it by
+# opening a pull request that sets `maintainers` and removes this line.
+claimed: false

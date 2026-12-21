@@ -1,0 +1,20 @@
+name: "Capy"
+tagline: "Private calls with shared notes and AI that runs on your own computer."
+description: |
+  Peer-to-peer meeting rooms for the desktop. Voice and video calls with an agenda, shared notes and a whiteboard, and a transcript and minutes written on your own computer.
+
+  No account: you sign in with 24 words that stay on your device.
+author: "ciranda-dev"
+category: communication
+platforms: [desktop]
+get:
+  - label: "Download"
+    url: https://capy.ciranda.dev/downloads
+source: https://github.com/ciranda-dev/capy
+website: https://capy.ciranda.dev
+license: AGPL-3.0
+built_with: [pear-runtime, hyperdht, blind-pairing, blind-peer, bare-fs, bare-net, bare-crypto, b4a]
+added: "2026-12-21"
+# Added by the registry from public information. The author can claim it by
+# opening a pull request that sets `maintainers` and removes this line.
+claimed: false

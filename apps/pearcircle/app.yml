@@ -1,0 +1,20 @@
+name: "PearCircle"
+tagline: "Live location sharing with family or friends, with no account."
+author: "PeerLoom LLC"
+category: family
+platforms: [ios, android, desktop]
+get:
+  - label: "App Store"
+    url: https://apps.apple.com/us/app/pearcircle/id6768703537
+  - label: "Zapstore"
+    url: https://zapstore.dev/apps/com.pearcircle
+  - label: "GitHub releases"
+    url: https://github.com/peerloomllc/pearcircle/releases/latest
+source: https://github.com/peerloomllc/pearcircle
+website: https://peerloomllc.com/pearcircle/
+license: MIT
+built_with: [autobase, hyperswarm, hypercore, corestore, hyperbee, hyperdht, blind-peering, react-native-bare-kit]
+added: "2026-12-21"
+# Added by the registry from public information. The author can claim it by
+# opening a pull request that sets `maintainers` and removes this line.
+claimed: false

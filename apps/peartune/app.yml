@@ -1,0 +1,18 @@
+name: "PearTune"
+tagline: "Play the music collection on your home computer from anywhere."
+author: "PeerLoom LLC"
+category: media
+platforms: [ios, android]
+get:
+  - label: "App Store"
+    url: https://apps.apple.com/us/app/peartune-self-hosted-music/id6796709523
+  - label: "Zapstore"
+    url: https://zapstore.dev/apps/com.peartune
+source: https://github.com/peerloomllc/peartune
+website: https://peerloomllc.com/peartune/
+license: MIT
+built_with: [hyperswarm, hyperdht, corestore, hyperbee, protomux, hypercore-crypto, bare-fs, bare-http1, react-native-bare-kit]
+added: "2026-12-21"
+# Added by the registry from public information. The author can claim it by
+# opening a pull request that sets `maintainers` and removes this line.
+claimed: false
