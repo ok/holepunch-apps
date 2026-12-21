@@ -1,0 +1,92 @@
+---
+layout: base.njk
+nav: apps
+pagination: { data: registry.apps, size: 1, alias: app }
+permalink: "/apps/{{ app.slug }}/"
+eleventyComputed:
+  title: "{{ app.name }}"
+  description: "{{ app.tagline }}"
+---
+{% import "macros.njk" as m %}
+<div class="muted small"><a href="/">Apps</a> / {{ app.categoryLabel }}</div>
+<div class="head mt-10">
+<div class="meta">{{ m.tile(app, 'lg') }}<div><h1>{{ app.name }}</h1><p class="muted mt-0">{{ app.tagline }}</p></div></div>
+<div class="btns">
+{% if app.pear %}<a class="btn btn-primary" href="#get">Run with Pear</a>{% elif app.get.length %}<a class="btn btn-primary" href="{{ app.get[0].url }}" rel="noopener">{{ app.get[0].label }}</a>{% endif %}
+{% if app.source %}<a class="btn" href="{{ app.source }}" rel="noopener">Source</a>{% endif %}
+{% if app.website %}<a class="btn" href="{{ app.website }}" rel="noopener">Website</a>{% endif %}
+</div>
+</div>
+<div class="meta mt-16">
+<span class="chip chip-info">{{ app.categoryLabel }}</span>
+{% for p in app.platformLabels %}<span class="chip chip-neutral">{{ p }}</span>{% endfor %}
+{% if app.license %}<span class="chip chip-attention">{{ app.license }}</span>{% endif %}
+<span class="muted small">by {{ m.by(app) }} · listed {{ app.addedLabel }}</span>
+</div>
+
+<div class="split mt-28">
+<div class="mainc">
+<section class="mt-0" id="get">
+<h2>Get it</h2>
+{% if app.pear %}
+<div class="card mt-16">
+<div class="lbl">With the Pear runtime installed</div>
+<div class="cmd"><code id="cmd">pear run {{ app.pear }}</code><button class="btn" type="button" data-copy="cmd" hidden>Copy</button></div>
+<p class="muted">New to Pear? <a href="https://docs.pears.com" rel="noopener">Install the runtime first</a>. The app is fetched from peers, not from this site.</p>
+</div>
+{% endif %}
+{% if app.get.length %}
+<div class="rows{% if app.pear %} mt-16{% endif %}">
+{% for g in app.get %}<a class="row" href="{{ g.url }}" rel="noopener"><span class="name plainname">{{ g.label }}</span><span class="text muted mono">{{ g.url | replace("https://", "") }}</span></a>{% endfor %}
+</div>
+{% endif %}
+</section>
+
+{% if app.shots.length %}
+<section>
+<h2>Screenshots</h2>
+<div class="shots">{% for s in app.shots %}<img src="{{ s.url }}" alt="{{ s.alt }}" loading="lazy">{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if app.paragraphs.length %}
+<section>
+<h2>About</h2>
+<div class="measure">{% for p in app.paragraphs %}<p>{{ p | inline | safe }}</p>{% endfor %}</div>
+</section>
+{% endif %}
+
+<section>
+<h2>Built with</h2>
+{% if app.modules.length %}
+<p class="muted">Modules this app uses, as declared in its listing. Those with a page on Holepunch Report link to their recent changes.</p>
+<div class="rows">
+{% for mod in app.modules %}{% if mod.report %}<a class="row" href="{{ mod.report }}"><span class="name">{{ mod.name }}</span><span class="text muted">Recent changes on Holepunch Report</span></a>{% else %}<div class="row"><span class="name plain">{{ mod.name }}</span></div>{% endif %}{% endfor %}
+</div>
+{% else %}
+<p class="muted">Not declared yet.</p>
+{% endif %}
+</section>
+</div>
+
+<aside>
+<div class="card"><h4>Details</h4>
+<dl class="facts">
+<dt>Author</dt><dd>{{ m.by(app) }}</dd>
+<dt>License</dt><dd>{{ app.license or 'Not stated' }}</dd>
+<dt>Platforms</dt><dd>{{ app.platformLabels | join(', ') }}</dd>
+<dt>Listed</dt><dd>{{ app.addedLabel }}</dd>
+</dl></div>
+{% if app.claimed %}
+<div class="card"><h4>This listing</h4>
+<p class="muted">Kept in <code>apps/{{ app.slug }}/app.yml</code> and looked after by {% for h in app.maintainers %}<a href="https://github.com/{{ h }}" rel="noopener">{{ h }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+<div class="list"><a href="{{ app.editUrl }}" rel="noopener">Edit this listing on GitHub</a><a href="{{ app.reportUrl }}" rel="noopener">Report a problem with it</a></div></div>
+{% else %}
+<div class="card"><h4>Is this your app?</h4>
+<p class="muted">This listing was added by the registry from public information and has not been confirmed by the author. Take it over to correct it, add an icon and screenshots, or have it removed.</p>
+<div class="list"><a href="{{ app.editUrl }}" rel="noopener">Claim or edit this listing on GitHub</a><a href="{{ app.reportUrl }}" rel="noopener">Ask for a change or removal</a></div></div>
+{% endif %}
+<div class="card"><h4>Before you run it</h4><p class="muted">Listings are checked for form, not audited for safety. An app runs on your device: read the source, or run apps only from authors you trust.</p></div>
+</aside>
+</div>
+<script type="module" src="/js/copy.js"></script>
