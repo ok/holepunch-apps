@@ -1,0 +1,20 @@
+name: "PeerSky"
+tagline: "A browser for peer-to-peer content, with P2P apps and local AI built in."
+author: "P2P Labs"
+category: tools
+platforms: [desktop, ios, android]
+get:
+  - label: "App Store"
+    url: https://apps.apple.com/app/peersky/id6819919591
+  - label: "Google Play"
+    url: https://play.google.com/store/apps/details?id=xyz.p2plabs.peersky
+  - label: "Desktop, on GitHub"
+    url: https://github.com/p2plabsxyz/peersky-browser
+source: https://github.com/p2plabsxyz/peersky-browser
+website: https://peersky.p2plabs.xyz
+license: MIT
+built_with: [hyperswarm, hyperdht, hyper-sdk, hypercore-fetch, hypercore-crypto, holesail, b4a]
+added: "2026-12-21"
+# Added by the registry from public information. The author can claim it by
+# opening a pull request that sets `maintainers` and removes this line.
+claimed: false

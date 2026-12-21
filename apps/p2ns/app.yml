@@ -1,0 +1,15 @@
+name: "P2NS"
+tagline: "A peer-to-peer name system that resolves and hosts names without central servers."
+author: "HoneyPeer, LLC"
+category: developer-tools
+platforms: [terminal]
+get:
+  - label: "Source"
+    url: https://git.ssh.surf/snxraven/p2ns
+source: https://git.ssh.surf/snxraven/p2ns
+website: https://p2ns.honeypeer.com
+built_with: [hyperswarm, corestore, autobase, autopass, protomux-rpc, holesail]
+added: "2026-12-21"
+# Added by the registry from public information. The author can claim it by
+# opening a pull request that sets `maintainers` and removes this line.
+claimed: false

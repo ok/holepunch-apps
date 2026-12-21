@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hpa.zsapping.net/schema/app.json",
+  "title": "Holepunch Apps listing",
+  "description": "One app.yml per app, in apps/<slug>/. The slug is lower-case letters, digits and hyphens. At least one of `pear` and `get` is required.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "tagline", "category", "platforms", "built_with", "maintainers", "added"],
+  "anyOf": [{ "required": ["pear"] }, { "required": ["get"] }],
+  "properties": {
+    "name": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The name people see." },
+    "tagline": { "type": "string", "minLength": 10, "maxLength": 120, "description": "One plain sentence on what the app does." },
+    "description": { "type": "string", "maxLength": 1200, "description": "Plain paragraphs. `code` spans are the only formatting." },
+    "author": { "type": "string", "maxLength": 60, "description": "Person or organisation shown as the author. Defaults to the first maintainer." },
+    "category": { "enum": ["communication", "ai", "games", "family", "media", "productivity", "developer-tools", "tools", "other"] },
+    "platforms": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["desktop", "ios", "android", "terminal", "web"] } },
+    "pear": { "type": "string", "pattern": "^pear://[A-Za-z0-9][A-Za-z0-9._\\-/]*$", "description": "The link people pass to `pear run`." },
+    "get": {
+      "type": "array", "minItems": 1, "maxItems": 6,
+      "items": { "type": "object", "additionalProperties": false, "required": ["label", "url"], "properties": { "label": { "type": "string", "maxLength": 30 }, "url": { "type": "string", "pattern": "^https://" } } },
+      "description": "Other ways to get the app: an app store, a download page, npm, releases."
+    },
+    "source": { "type": "string", "pattern": "^https://" },
+    "website": { "type": "string", "pattern": "^https://" },
+    "license": { "type": "string", "maxLength": 40, "description": "SPDX id, if the app has a license." },
+    "built_with": { "type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": { "type": "string" }, "description": "Pear, Bare and Hypercore-stack modules the app uses, as named on npm. This is what makes an app eligible." },
+    "maintainers": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "type": "string" }, "description": "GitHub user names of the people who look after the listing, without the @." },
+    "added": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The date the listing was added, quoted." },
+    "claimed": { "const": false, "description": "Set by the registry on listings it added itself. Such a listing may leave out `maintainers` and `built_with`. Authors remove the line when they take the listing over." }
+  }
+}

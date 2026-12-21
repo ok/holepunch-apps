@@ -1,0 +1,23 @@
+{% macro tile(a, size) %}<span class="tile{% if size %} {{ size }}{% endif %}{% if not a.iconUrl %} tile-{{ a.tone }}{% endif %}" aria-hidden="true">{% if a.iconUrl %}<img src="{{ a.iconUrl }}" alt="" loading="lazy">{% else %}{{ a.initial }}{% endif %}</span>{% endmacro %}
+
+{% macro by(a) %}{% if a.author %}{{ a.author }}{% elif a.maintainers.length %}{{ a.maintainers[0] }}{% else %}unknown{% endif %}{% endmacro %}
+
+{# Card: used for the newest listings. #}
+{% macro card(a) %}
+<a class="card" href="{{ a.path }}">
+<span class="meta">{{ tile(a) }}<span><strong>{{ a.name }}</strong><br><span class="muted small">by {{ by(a) }} · added {{ a.addedLabel }}</span></span></span>
+<span>{{ a.tagline }}</span>
+<span class="meta"><span class="chip chip-info">{{ a.categoryLabel }}</span><span class="chip chip-neutral">{{ a.platformText }}</span>{% if a.license %}<span class="chip chip-attention">{{ a.license }}</span>{% endif %}</span>
+</a>
+{% endmacro %}
+
+{# Row: used for the full list. data- attributes feed the filter in /js/filter.js. #}
+{% macro row(a) %}
+<a class="row center" href="{{ a.path }}" data-cat="{{ a.category }}" data-search="{{ a.search }}">
+{{ tile(a, 'sm') }}
+<span class="name plainname">{{ a.name }}</span>
+<span class="text">{{ a.tagline }}</span>
+<span class="muted small">{{ a.platformText }}</span>
+<span class="chip chip-info">{{ a.categoryLabel }}</span>
+</a>
+{% endmacro %}

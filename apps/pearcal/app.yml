@@ -1,0 +1,20 @@
+name: "PearCal"
+tagline: "A shared family calendar with no account and no subscription."
+author: "PeerLoom LLC"
+category: family
+platforms: [ios, android]
+get:
+  - label: "App Store"
+    url: https://apps.apple.com/us/app/pearcal-p2p-calendar/id6760743056
+  - label: "Zapstore"
+    url: https://zapstore.dev/apps/com.pearcal
+  - label: "GitHub releases"
+    url: https://github.com/peerloomllc/pearcal-native/releases/latest
+source: https://github.com/peerloomllc/pearcal-native
+website: https://peerloomllc.com/pearcal/
+license: MIT
+built_with: [autobase, hyperswarm, hypercore, corestore, hyperbee, hyperdht, blind-peering, react-native-bare-kit]
+added: "2026-12-21"
+# Added by the registry from public information. The author can claim it by
+# opening a pull request that sets `maintainers` and removes this line.
+claimed: false

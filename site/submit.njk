@@ -1,0 +1,88 @@
+---
+layout: base.njk
+title: Submit an app
+nav: submit
+permalink: /submit/
+description: List your app on Holepunch Apps. Fill in a short form, or let your AI agent collect the details, and a pull request is opened for you on GitHub.
+---
+<div class="measure">
+<div class="eyebrow">Submit an app</div>
+<h1>List your app</h1>
+<p class="muted">A listing is one small file in a public GitHub repository. Fill in the basics here and GitHub takes it from there. Nothing you type is sent to this site.</p>
+</div>
+
+<div class="tiles">
+<div class="card"><div class="n">1</div><strong>Fill in the form</strong><p class="muted">By hand, or let your AI agent collect the details from your repository.</p></div>
+<div class="card"><div class="n">2</div><strong>A pull request is opened for you</strong><p class="muted">Automatic checks run and you get a preview link of your page.</p></div>
+<div class="card"><div class="n">3</div><strong>A maintainer approves it</strong><p class="muted">Every listing is reviewed by a person. Once merged, the site rebuilds and your app is listed a minute or two later.</p></div>
+</div>
+
+<noscript><section><div class="card"><h2>Continue on GitHub</h2><p>The form on this page needs JavaScript. You can fill in the same fields straight on GitHub.</p><p><a class="btn btn-primary" href="{{ registry.issueUrl }}">Open the submission form on GitHub</a></p></div></section></noscript>
+
+<div id="builder" hidden>
+<section>
+<h2>Let your AI collect the details</h2>
+<p class="muted measure">Optional. Paste this prompt into the coding agent you use, inside your app's repository. It reads your code and answers with a filled-in listing. Paste the answer on the right and the form below fills itself in for you to check.</p>
+<div class="grid">
+<div class="card">
+<div class="lbl">1 · Prompt for your agent</div>
+<p>Asks your agent to read <code>package.json</code>, the README and any Pear or Bare configuration, and to answer with the listing's fields. It is told to leave a field empty rather than guess.</p>
+<p class="mt-16"><button class="btn btn-primary" type="button" data-copy="prompt"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-copy-label>Copy prompt</span></button></p>
+<details class="mt-16 divide"><summary>Read the prompt first</summary><pre class="code" id="prompt">{{ registry.prompt }}</pre></details>
+</div>
+<div class="card form">
+<div><label class="lbl" for="paste">2 · Paste your agent's answer</label>
+<textarea class="field" id="paste" placeholder="name: ..." spellcheck="false"></textarea></div>
+<p class="small mt-0"><span id="paste-state" class="chip chip-neutral">Waiting</span> <span class="muted">Read in your browser only. Check every field before you continue: you are the one submitting it.</span></p>
+<p class="small muted divide mt-0">The same prompt lives at <a href="/submit/prompt.txt"><code>/submit/prompt.txt</code></a> and the field rules at <a href="/schema/app.json"><code>/schema/app.json</code></a>, so an agent can fetch them itself.</p>
+</div>
+</div>
+</section>
+
+<div class="split mt-28">
+<section class="mainc mt-0">
+<h2>Your app</h2>
+<form class="card form mt-16" id="form" autocomplete="off">
+<div><label class="lbl" for="f-name">App name</label><input class="field" id="f-name" name="name" type="text" maxlength="40"></div>
+<div><label class="lbl" for="f-tagline">One-line description</label><input class="field" id="f-tagline" name="tagline" type="text" maxlength="120"><p class="hint"><span id="left">120</span> characters left. Say what it does, not what it is built with.</p></div>
+<div class="pair">
+<div><label class="lbl" for="f-pear">Pear link <span>· if you publish one</span></label><input class="field mono" id="f-pear" name="pear" type="text" placeholder="pear://"></div>
+<div><label class="lbl" for="f-get">Download, store or source link</label><input class="field" id="f-get" name="get" type="url" placeholder="https://"></div>
+</div>
+<p class="small mt-0"><span id="link-state" class="chip chip-neutral">Needed</span> <span class="muted">At least one way to get the app. More can be added later in the listing file.</span></p>
+<div><label class="lbl" for="f-built">Built with</label><input class="field mono" id="f-built" name="built_with" type="text" placeholder="hyperswarm, autobase"><p class="hint">The Pear, Bare or Hypercore-stack modules your app uses, separated by commas. This is what makes it eligible, and it links your page to their changes on Holepunch Report.</p></div>
+<div class="pair">
+<div><label class="lbl" for="f-category">Category</label><select class="field" id="f-category" name="category">{% for c in registry.categoryOptions %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>
+<div><label class="lbl" for="f-license">License <span>· optional</span></label><input class="field" id="f-license" name="license" type="text" maxlength="40" placeholder="For example Apache-2.0"></div>
+</div>
+<div><label class="lbl" for="f-source">Source repository <span>· optional</span></label><input class="field" id="f-source" name="source" type="url" placeholder="https://github.com/you/app"></div>
+<fieldset><legend class="lbl">Platforms</legend>
+<div class="checks">{% for p in registry.platformOptions %}<label><input type="checkbox" name="platforms" value="{{ p.id }}" data-label="{{ p.name }}"> {{ p.name }}</label>{% endfor %}</div>
+</fieldset>
+<div class="divide"><strong>Icon and screenshots</strong><p class="muted mt-0">Add them on the next step by dragging images into the GitHub form. Icon: square, 512 px, PNG, 100 KB at most. Up to four screenshots, 300 KB each.</p></div>
+<div class="btns"><a class="btn btn-primary" id="continue" href="{{ registry.issueUrl }}" rel="noopener">Continue on GitHub</a><span class="small muted">Opens the registry's submission form on GitHub with these answers filled in. You need a GitHub account.</span></div>
+</form>
+</section>
+
+<aside class="wide">
+<h2>Preview</h2>
+<div class="card stack mt-0">
+<span class="meta"><span class="tile" id="p-tile" aria-hidden="true">?</span><span><strong id="p-name">Your app</strong><br><span class="muted small">by you · added on merge</span></span></span>
+<span id="p-tagline">One line about what it does</span>
+<span class="meta"><span class="chip chip-info" id="p-category"></span><span class="chip chip-neutral" id="p-platforms">No platform yet</span></span>
+</div>
+<div class="card"><div class="lbl">The file this becomes</div><p class="mono"><strong id="p-path">apps/your-app/app.yml</strong></p><pre class="code" id="p-yaml"></pre></div>
+</aside>
+</div>
+</div>
+
+<section>
+<h2>Other ways in</h2>
+<div class="rows mt-16">
+<a class="row" href="{{ registry.repoUrl }}/blob/main/CONTRIBUTING.md"><span class="name plainname">Open a pull request</span><span class="text">Comfortable with git, or working with an agent that is? Add the file and images directly. The same checks and preview apply.</span></a>
+<a class="row" href="/about/#update"><span class="name plainname">Update a listing</span><span class="text">Every app page has an "Edit this listing" link that opens its file on GitHub.</span></a>
+<a class="row" href="/about/#remove"><span class="name plainname">Remove a listing</span><span class="text">Authors can delete their file with a pull request, or ask in an issue.</span></a>
+</div>
+</section>
+<script type="module" src="/js/copy.js"></script>
+<script type="module" src="/js/submit.js"></script>

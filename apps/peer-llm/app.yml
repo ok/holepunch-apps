@@ -1,0 +1,17 @@
+name: "peer-llm"
+tagline: "Run AI models across your own devices, peer to peer, even offline."
+description: |
+  Joins your laptop, desktop and phone into a mesh that runs local AI models together: on one device when a model fits there, and across several when it is too big for any one of them. Devices connect directly over encrypted connections.
+author: "p2plabsxyz"
+category: ai
+platforms: [terminal]
+get:
+  - label: "npm"
+    url: https://www.npmjs.com/package/@p2plabs/peer-llm
+source: https://github.com/p2plabsxyz/peer-llm
+license: Apache-2.0
+built_with: [hyperswarm, hyperdht, protomux, blind-relay, udx-native, compact-encoding, b4a]
+added: "2026-12-21"
+# Added by the registry from public information. The author can claim it by
+# opening a pull request that sets `maintainers` and removes this line.
+claimed: false

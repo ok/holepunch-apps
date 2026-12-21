@@ -1,0 +1,101 @@
+name: Submit an app
+description: List an app built on Pear, Bare or the Hypercore stack.
+title: "Submit: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for listing your app. When you submit this form, a pull request with your listing is opened for you and a maintainer reviews it.
+        The field labels below are read by a script, so please leave them as they are.
+  - type: input
+    id: name
+    attributes:
+      label: App name
+      description: The name people see. 40 characters at most.
+    validations:
+      required: true
+  - type: input
+    id: tagline
+    attributes:
+      label: One-line description
+      description: One plain sentence on what the app does, 120 characters at most.
+    validations:
+      required: true
+  - type: input
+    id: pear
+    attributes:
+      label: Pear link
+      description: The pear:// link, if you publish one. Give this, the next field, or both.
+      placeholder: pear://
+  - type: input
+    id: get
+    attributes:
+      label: Download, store or source link
+      description: An https link to an app store, a download page, npm or your releases.
+      placeholder: https://
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Communication
+        - AI
+        - Games
+        - Family
+        - Media
+        - Productivity
+        - Developer tools
+        - Tools
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: platforms
+    attributes:
+      label: Platforms
+      description: "Any of: Desktop, iOS, Android, Terminal, Web. Separate with commas."
+    validations:
+      required: true
+  - type: input
+    id: built_with
+    attributes:
+      label: Built with
+      description: The Pear, Bare or Hypercore-stack modules your app uses, as named on npm, separated by commas. This is what makes an app eligible.
+      placeholder: hyperswarm, autobase
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source repository
+      description: An https link to the source code, if it is public.
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: An SPDX id such as Apache-2.0, if the app has a license.
+  - type: textarea
+    id: description
+    attributes:
+      label: Longer description
+      description: Optional. Plain paragraphs, 1,200 characters at most.
+  - type: textarea
+    id: icon
+    attributes:
+      label: Icon
+      description: Optional. Drag one square PNG in here, 512 px, 100 KB at most.
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional. Drag up to four PNG, JPEG or WebP images in here, 300 KB each at most.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I am the author of this app, or I have the author's say-so to list it.
+          required: true
+        - label: I understand the listing is public and that I will be named as its maintainer.
+          required: true

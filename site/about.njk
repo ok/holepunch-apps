@@ -1,0 +1,59 @@
+---
+layout: base.njk
+title: How listing works
+nav: about
+permalink: /about/
+---
+<div class="prose">
+<div class="eyebrow">About</div>
+<h1>How listing works</h1>
+<p>{{ registry.site.name }} is a directory of apps built on Pear, Bare and the Hypercore stack. It is a community project and is not affiliated with Holepunch. Its sister site, <a href="{{ registry.site.report }}">Holepunch Report</a>, follows what changes in the modules these apps are built on.</p>
+
+<h2>What can be listed</h2>
+<ul>
+<li>Any app, tool or service a person can get and run that uses at least one module from the stack: Pear, Bare, Hypercore, Hyperswarm, HyperDHT, Autobase and their relatives.</li>
+<li>It does not have to ship as a <code>pear://</code> link. App stores, npm, release downloads and a plain website all count.</li>
+<li>Closed-source apps are welcome. The listing says whether source and a license are available.</li>
+<li>Libraries and modules are not apps; they belong on npm.</li>
+</ul>
+
+<h2>How an app gets here</h2>
+<ul>
+<li>The author fills in the <a href="/submit/">form</a>, which opens a pre-filled issue on GitHub. Nothing is sent to this site.</li>
+<li>An automation turns the issue into a pull request that adds one file, <code>apps/&lt;name&gt;/app.yml</code>, and any images.</li>
+<li>Automatic checks look at the form of the listing, and a preview of the page is built.</li>
+<li>A maintainer reviews every pull request and merges it by hand. Nothing is merged automatically.</li>
+</ul>
+
+<h2>What the review looks for</h2>
+<ul>
+<li>The app really uses the stack, as its "Built with" list says.</li>
+<li>The description says plainly what the app does.</li>
+<li>The links lead to the app and not somewhere else.</li>
+<li>The submitter is the author, or has the author's say-so.</li>
+</ul>
+<p>The review does not audit an app's code. A listing here is not a statement that an app is safe.</p>
+
+<h2 id="unclaimed">Listings added by the registry</h2>
+<p>A few listings were added by the registry from public information, to get the directory started. They are marked as not yet confirmed. If one is yours, use the link on its page to take it over, correct it, or ask for it to be removed.</p>
+
+<h2 id="update">Updating a listing</h2>
+<p>Each app page links to its file on GitHub. Edit it there and GitHub opens a pull request for you. Changes from someone named in the listing's <code>maintainers</code> are labelled as an owner update, and are still approved by a maintainer of the registry.</p>
+
+<h2 id="remove">Removing a listing</h2>
+<p>Authors can delete their folder with a pull request, or <a href="{{ registry.repoUrl }}/issues/new">open an issue</a> and it will be removed.</p>
+
+<h2>For tools and agents</h2>
+<ul>
+<li><a href="/apps.json"><code>/apps.json</code></a>: every listing, as data. Open to requests from any origin.</li>
+<li><a href="/feed.xml"><code>/feed.xml</code></a>: new listings, as an Atom feed.</li>
+<li><a href="/schema/app.json"><code>/schema/app.json</code></a>: the rules for a listing, as JSON Schema.</li>
+<li><a href="/submit/prompt.txt"><code>/submit/prompt.txt</code></a>: a prompt that asks a coding agent to collect a listing's details from a repository.</li>
+</ul>
+
+<h2>Privacy</h2>
+<ul>
+<li>No analytics, cookies, accounts, or third-party scripts, fonts or images. A content security policy blocks requests to other hosts.</li>
+<li>Search and the submission form run in your browser. What you type goes nowhere until you choose to continue on GitHub.</li>
+</ul>
+</div>

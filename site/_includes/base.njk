@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% set pageDescription = description or 'A community directory of peer-to-peer apps built on Pear, Bare and the Hypercore stack, listed by the people who make them.' %}
+<title>{{ title }} · {{ registry.site.name }}</title>
+<meta name="description" content="{{ pageDescription }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ registry.site.name }}">
+<meta property="og:title" content="{{ title }} · {{ registry.site.name }}">
+<meta property="og:description" content="{{ pageDescription }}">
+<meta property="og:url" content="{{ registry.site.url }}{{ page.url }}">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/ui/hp-ui.css">
+<script src="/ui/theme.js"></script>
+<link rel="alternate" type="application/atom+xml" title="New listings" href="/feed.xml">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">{{ registry.site.name }}</a>
+<nav class="main" aria-label="Main">
+<a href="/"{% if nav == 'apps' %} aria-current="page"{% endif %}>Apps</a>
+<a href="/submit/"{% if nav == 'submit' %} aria-current="page"{% endif %}>Submit an app</a>
+<a href="/about/"{% if nav == 'about' %} aria-current="page"{% endif %}>About</a>
+<a href="{{ registry.site.report }}">Holepunch Report</a>
+</nav>
+<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme" hidden>
+<svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+</button>
+</div></header>
+<main><div class="wrap">
+{{ content | safe }}
+<footer class="site">
+Listings are written by app authors and reviewed for form, not audited for safety: read the source before you run an app. A community project, not affiliated with Holepunch. No tracking, no cookies, no accounts. <a href="/about/">How listing works</a> · <a href="/apps.json">Data</a> · <a href="/feed.xml">RSS</a> · <a href="{{ registry.repoUrl }}">GitHub</a>
+<p class="by">{{ registry.site.name }} is a service provided by <a href="https://www.zsapping.net">Zsapping Software</a>.</p>
+</footer>
+</div></main>
+</body>
+</html>
