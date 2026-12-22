@@ -19,8 +19,9 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       NUMBER: ${{ github.event.issue.number }}
-      COMMENT_FILE: ${{ runner.temp }}/comment.md
     steps:
+      # The runner's temporary folder is only known inside a step, so the comment's path is set here for the steps below.
+      - run: echo "COMMENT_FILE=$RUNNER_TEMP/comment.md" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
