@@ -8,7 +8,7 @@ export default () => {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
   const pub = data.apps.map((a) => ({
     slug: a.slug, name: a.name, tagline: a.tagline, description: a.description, author: a.author, category: a.category, platforms: a.platforms,
-    pear: a.pear, get: a.get, source: a.source, website: a.website, license: a.license, built_with: a.built_with || [], maintainers: a.maintainers,
+    pear: a.pear, get: a.get, source: a.source, website: a.website, video: a.video && a.video.watch, license: a.license, built_with: a.built_with || [], maintainers: a.maintainers,
     added: a.added, claimed: a.claimed, url: SITE.url + a.path, icon: a.iconUrl && SITE.url + a.iconUrl,
     screenshots: a.shots.map((s) => ({ url: SITE.url + s.url, width: s.width, height: s.height }))
   }))

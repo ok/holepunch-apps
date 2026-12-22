@@ -12,9 +12,10 @@ eleventyComputed:
 <div class="head mt-10">
 <div class="meta">{{ m.tile(app, 'lg') }}<div><h1>{{ app.name }}</h1><p class="muted mt-0">{{ app.tagline }}</p></div></div>
 <div class="btns">
-{% if app.pear %}<a class="btn btn-primary" href="#get">Run with Pear</a>{% elif app.get.length %}<a class="btn btn-primary" href="{{ app.get[0].url }}" rel="noopener">{{ app.get[0].label }}</a>{% endif %}
-{% if app.source %}<a class="btn" href="{{ app.source }}" rel="noopener">Source</a>{% endif %}
-{% if app.website %}<a class="btn" href="{{ app.website }}" rel="noopener">Website</a>{% endif %}
+{% if app.pear %}<a class="btn btn-primary" href="#get">{{ m.icon('play') }}Run with Pear</a>{% elif app.get.length %}<a class="btn btn-primary" href="{{ app.get[0].url }}" rel="noopener">{{ m.icon(app.get[0].icon) }}{{ app.get[0].label }}</a>{% endif %}
+{# No second button when the first one already leads to the source. #}
+{% if app.source and (app.pear or not app.get.length or app.get[0].url != app.source) %}<a class="btn" href="{{ app.source }}" rel="noopener">{{ m.icon(app.sourceIcon) }}{% if app.sourceIcon == 'github' %}GitHub{% else %}Source{% endif %}</a>{% endif %}
+{% if app.website %}<a class="btn" href="{{ app.website }}" rel="noopener">{{ m.icon('globe') }}Website</a>{% endif %}
 </div>
 </div>
 <div class="meta mt-16">
@@ -31,22 +32,26 @@ eleventyComputed:
 {% if app.pear %}
 <div class="card mt-16">
 <div class="lbl">With the Pear runtime installed</div>
-<div class="cmd"><code id="cmd">pear run {{ app.pear }}</code><button class="btn" type="button" data-copy="cmd" hidden>Copy</button></div>
+<div class="cmd"><code id="cmd">pear run {{ app.pear }}</code><button class="btn" type="button" data-copy="cmd" hidden>{{ m.icon('copy') }}<span data-copy-label>Copy</span></button></div>
 <p class="muted">New to Pear? <a href="https://docs.pears.com" rel="noopener">Install the runtime first</a>. The app is fetched from peers, not from this site.</p>
 </div>
 {% endif %}
 {% if app.get.length %}
 <div class="rows{% if app.pear %} mt-16{% endif %}">
-{% for g in app.get %}<a class="row" href="{{ g.url }}" rel="noopener"><span class="name plainname">{{ g.label }}</span><span class="text muted mono">{{ g.url | replace("https://", "") }}</span></a>{% endfor %}
+{% for g in app.get %}<a class="row" href="{{ g.url }}" rel="noopener"><span class="name plainname withico">{{ m.icon(g.icon) }}{{ g.label }}</span><span class="text muted mono">{{ g.url | replace("https://", "") }}</span></a>{% endfor %}
 </div>
 {% endif %}
 </section>
 
-{% if app.shots.length %}
+{% if app.shots.length or app.video %}
 <section>
-<h2>Screenshots</h2>
-<div class="shots" role="group" aria-label="Screenshots of {{ app.name }}" tabindex="0">{% for s in app.shots %}<a class="shot-{{ s.shape }}" href="{{ s.url }}"><img src="{{ s.url }}" alt="{{ s.alt }}" width="{{ s.width }}" height="{{ s.height }}" loading="lazy"></a>{% endfor %}</div>
-{% if app.shots.length > 1 %}<p class="muted small">Scroll sideways for more. Select a picture to see it larger.</p>{% endif %}
+<h2>{% if app.video and app.shots.length %}Video and screenshots{% elif app.video %}Video{% else %}Screenshots{% endif %}</h2>
+{# The video comes first. It is a plain link to YouTube; /js/shots.js plays it over the page instead, and asks nothing of YouTube until then. #}
+<div class="shots" role="group" aria-label="{% if app.video %}Video and screenshots{% else %}Screenshots{% endif %} of {{ app.name }}" tabindex="0">
+{%- if app.video %}<a class="shot-video" href="{{ app.video.watch }}" rel="noopener" data-embed="{{ app.video.embed }}" data-title="{{ app.name }}, video">{% if app.cover and app.cover.shape == 'wide' %}<img src="{{ app.cover.shots[0].url }}" alt="" loading="lazy">{% endif %}<span class="play"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-play-label>Watch on YouTube</span></span></a>{% endif %}
+{%- for s in app.shots %}<a class="shot-{{ s.shape }}" href="{{ s.url }}"><img src="{{ s.url }}" alt="{{ s.alt }}" width="{{ s.width }}" height="{{ s.height }}" loading="lazy"></a>{% endfor %}</div>
+{% set pieces = app.shots.length + (1 if app.video else 0) %}
+<p class="muted small">{% if pieces > 1 %}Scroll sideways for more. {% endif %}{% if app.shots.length %}Select a picture to see it larger. {% endif %}{% if app.video %}The video is on YouTube: nothing is loaded from YouTube until you choose to watch it.{% endif %}</p>
 </section>
 {% endif %}
 

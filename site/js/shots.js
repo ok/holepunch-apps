@@ -1,10 +1,13 @@
-// Opens a screenshot over the page instead of leaving it. Without this script each picture is a plain link to the image.
+// Opens a screenshot, or the listing's video, over the page instead of leaving it.
+// Without this script a picture is a plain link to the image and the video a plain link to YouTube.
+// Nothing is asked of YouTube until the visitor opens the video; then one frame is loaded from youtube-nocookie.com.
 const links = [...document.querySelectorAll('.shots a')]
+const PLAYER = 'https://www.youtube-nocookie.com'
 if (links.length && typeof HTMLDialogElement === 'function') {
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n }
   const box = el('dialog', 'viewer')
-  box.setAttribute('aria-label', 'Screenshot')
-  const img = el('img')
+  box.setAttribute('aria-label', 'Video and screenshots')
+  const stage = el('div', 'viewer-stage')
   const bar = el('div', 'viewer-bar')
   const prev = el('button', 'btn', 'Previous')
   const count = el('span', 'small')
@@ -13,17 +16,43 @@ if (links.length && typeof HTMLDialogElement === 'function') {
   for (const b of [prev, next, close]) b.type = 'button'
   count.setAttribute('aria-live', 'polite')
   bar.append(prev, count, next, close)
-  box.append(img, bar)
+  box.append(stage, bar)
   document.body.append(box)
 
-  let at = 0
-  function show (i) {
-    at = (i + links.length) % links.length
-    const from = links[at].querySelector('img')
-    img.src = links[at].href
+  for (const a of links) { const label = a.querySelector('[data-play-label]'); if (label) label.textContent = 'Play video' }
+
+  function player (a) {
+    const embed = new URL(a.dataset.embed)
+    if (embed.origin !== PLAYER) return null
+    embed.searchParams.set('autoplay', '1')
+    embed.searchParams.set('rel', '0')
+    const frame = el('iframe')
+    frame.src = embed.href
+    frame.title = a.dataset.title || 'Video'
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
+    frame.allowFullscreen = true
+    // The site sends no referrer anywhere. YouTube refuses to play without knowing which site embeds it,
+    // so this one frame tells it the site's address, and nothing more.
+    frame.referrerPolicy = 'strict-origin'
+    return frame
+  }
+
+  function picture (a) {
+    const from = a.querySelector('img')
+    const img = el('img')
+    img.src = a.href
     img.alt = from.alt
     img.width = from.width
     img.height = from.height
+    return img
+  }
+
+  let at = 0
+  // Replacing what is on stage also removes a playing video's frame, which stops it.
+  function show (i) {
+    at = (i + links.length) % links.length
+    const a = links[at]
+    stage.replaceChildren((a.dataset.embed && player(a)) || picture(a))
     count.textContent = `${at + 1} of ${links.length}`
     prev.hidden = next.hidden = links.length < 2
   }
@@ -31,6 +60,7 @@ if (links.length && typeof HTMLDialogElement === 'function') {
   links.forEach((a, i) => a.addEventListener('click', (e) => {
     // Leave a modified click alone, so "open in a new tab" still works.
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return
+    if (a.dataset.embed && new URL(a.dataset.embed).origin !== PLAYER) return
     e.preventDefault()
     show(i)
     box.showModal()
@@ -40,11 +70,11 @@ if (links.length && typeof HTMLDialogElement === 'function') {
   next.addEventListener('click', () => show(at + 1))
   close.addEventListener('click', () => box.close())
   // A click on the dark surround, outside the picture and the buttons, closes it.
-  box.addEventListener('click', (e) => { if (e.target === box) box.close() })
+  box.addEventListener('click', (e) => { if (e.target === box || e.target === stage) box.close() })
   box.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') show(at - 1)
     if (e.key === 'ArrowRight') show(at + 1)
   })
-  // Put the reader back on the picture they opened last.
-  box.addEventListener('close', () => { links[at].focus(); links[at].scrollIntoView({ block: 'nearest', inline: 'nearest' }) })
+  // Empty the stage so a video stops, and put the reader back on the piece they opened last.
+  box.addEventListener('close', () => { stage.replaceChildren(); links[at].focus(); links[at].scrollIntoView({ block: 'nearest', inline: 'nearest' }) })
 }

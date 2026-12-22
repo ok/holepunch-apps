@@ -22,6 +22,7 @@
     },
     "source": { "type": "string", "pattern": "^https://" },
     "website": { "type": "string", "pattern": "^https://" },
+    "video": { "type": "string", "maxLength": 200, "pattern": "^https://((www\\.|m\\.)?youtube\\.com/(watch\\?|embed/|shorts/|live/)|youtu\\.be/|www\\.youtube-nocookie\\.com/embed/)", "description": "A link to one YouTube video about the app. The site plays it from youtube-nocookie.com, and only when a visitor presses play." },
     "license": { "type": "string", "maxLength": 40, "description": "SPDX id, if the app has a license." },
     "built_with": { "type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": { "type": "string" }, "description": "Pear, Bare and Hypercore-stack modules the app uses, as named on npm. This is what makes an app eligible." },
     "maintainers": { "type": "array", "minItems": 1, "maxItems": 5, "items": { "type": "string" }, "description": "GitHub user names of the people who look after the listing, without the @." },

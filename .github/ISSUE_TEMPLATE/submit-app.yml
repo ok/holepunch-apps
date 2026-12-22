@@ -75,6 +75,12 @@ body:
     attributes:
       label: License
       description: An SPDX id such as Apache-2.0, if the app has a license.
+  - type: input
+    id: video
+    attributes:
+      label: Video
+      description: Optional. A link to one YouTube video that shows the app. It plays on your page only when a visitor presses play.
+      placeholder: https://www.youtube.com/watch?v=
   - type: textarea
     id: description
     attributes:
