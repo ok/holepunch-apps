@@ -5,6 +5,7 @@ nav: submit
 permalink: /submit/
 description: List your app on Holepunch Apps. Fill in a short form, or let your AI agent collect the details, and a pull request is opened for you on GitHub.
 ---
+{% import "macros.njk" as m %}
 <div class="measure">
 <div class="eyebrow">Submit an app</div>
 <h1>List your app</h1>
@@ -17,7 +18,7 @@ description: List your app on Holepunch Apps. Fill in a short form, or let your 
 <div class="card"><div class="n">3</div><strong>A maintainer approves it</strong><p class="muted">Every listing is reviewed by a person. Once merged, the site rebuilds and your app is listed a minute or two later.</p></div>
 </div>
 
-<noscript><section><div class="card"><h2>Continue on GitHub</h2><p>The form on this page needs JavaScript. You can fill in the same fields straight on GitHub.</p><p><a class="btn btn-primary" href="{{ registry.issueUrl }}">Open the submission form on GitHub</a></p></div></section></noscript>
+<noscript><section><div class="card"><h2>Continue on GitHub</h2><p>The form on this page needs JavaScript. You can fill in the same fields straight on GitHub.</p><p><a class="btn btn-primary" href="{{ registry.issueUrl }}">{{ m.icon('github') }}Open the submission form on GitHub</a></p></div></section></noscript>
 
 <div id="builder" hidden>
 <section>
@@ -27,7 +28,7 @@ description: List your app on Holepunch Apps. Fill in a short form, or let your 
 <div class="card">
 <div class="lbl">1 · Prompt for your agent</div>
 <p>Asks your agent to read <code>package.json</code>, the README and any Pear or Bare configuration, and to answer with the listing's fields. It is told to leave a field empty rather than guess.</p>
-<p class="mt-16"><button class="btn btn-primary" type="button" data-copy="prompt"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-copy-label>Copy prompt</span></button></p>
+<p class="mt-16"><button class="btn btn-primary" type="button" data-copy="prompt">{{ m.icon('copy') }}<span data-copy-label>Copy prompt</span></button></p>
 <details class="mt-16 divide"><summary>Read the prompt first</summary><pre class="code" id="prompt">{{ registry.prompt }}</pre></details>
 </div>
 <div class="card form">
@@ -66,7 +67,7 @@ description: List your app on Holepunch Apps. Fill in a short form, or let your 
 <li><strong>Up to {{ registry.limits.screenshots }} screenshots</strong>, from a desktop or a phone, or a mix. PNG, JPEG or WebP, {{ registry.limits.screenshotKb }} KB each at most. They appear in the order you add them, and the first one is shown on the home page.</li>
 <li><strong>One icon</strong>: square, 512 px, PNG, {{ registry.limits.iconKb }} KB at most.</li>
 </ul></div>
-<div class="btns"><a class="btn btn-primary" id="continue" href="{{ registry.issueUrl }}" rel="noopener">Continue on GitHub</a><span class="small muted">Opens the registry's submission form on GitHub with these answers filled in. You need a GitHub account.</span></div>
+<div class="btns"><a class="btn btn-primary" id="continue" href="{{ registry.issueUrl }}" rel="noopener">{{ m.icon('github') }}Continue on GitHub</a><span class="small muted">Opens the registry's submission form on GitHub with these answers filled in. You need a GitHub account.</span></div>
 </form>
 </section>
 

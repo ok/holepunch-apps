@@ -49,6 +49,7 @@ Added for Holepunch Apps:
 - `.cmd`, `pre.code`, `dl.facts`, `.shots`: a command line with a copy button, a code block, a facts list, a strip of screenshots that scrolls sideways (`a.shot-wide` for desktop pictures, `a.shot-tall` for phone ones).
 - `.tile-img`: a `.tile` that holds an author's image instead of a letter. No ground, a hairline border.
 - `a.shot-video` (with `.play` inside): a listing's video as the first piece of the `.shots` strip, a 16:9 panel with a play button.
+- `.ico`: an 18 px icon inside a `.btn`, or inside a `.withico` label. Always beside text, never alone.
 - `dialog.viewer` and `.viewer-bar`: a screenshot shown over the page, with its previous, next and close buttons.
 - `.cover`, inside a `.card`: the picture above a card's text. `.cover-wide` holds one desktop screenshot, `.cover-tall` up to three phone screenshots.
 

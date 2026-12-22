@@ -12,9 +12,10 @@ eleventyComputed:
 <div class="head mt-10">
 <div class="meta">{{ m.tile(app, 'lg') }}<div><h1>{{ app.name }}</h1><p class="muted mt-0">{{ app.tagline }}</p></div></div>
 <div class="btns">
-{% if app.pear %}<a class="btn btn-primary" href="#get">Run with Pear</a>{% elif app.get.length %}<a class="btn btn-primary" href="{{ app.get[0].url }}" rel="noopener">{{ app.get[0].label }}</a>{% endif %}
-{% if app.source %}<a class="btn" href="{{ app.source }}" rel="noopener">Source</a>{% endif %}
-{% if app.website %}<a class="btn" href="{{ app.website }}" rel="noopener">Website</a>{% endif %}
+{% if app.pear %}<a class="btn btn-primary" href="#get">{{ m.icon('play') }}Run with Pear</a>{% elif app.get.length %}<a class="btn btn-primary" href="{{ app.get[0].url }}" rel="noopener">{{ m.icon(app.get[0].icon) }}{{ app.get[0].label }}</a>{% endif %}
+{# No second button when the first one already leads to the source. #}
+{% if app.source and (app.pear or not app.get.length or app.get[0].url != app.source) %}<a class="btn" href="{{ app.source }}" rel="noopener">{{ m.icon(app.sourceIcon) }}{% if app.sourceIcon == 'github' %}GitHub{% else %}Source{% endif %}</a>{% endif %}
+{% if app.website %}<a class="btn" href="{{ app.website }}" rel="noopener">{{ m.icon('globe') }}Website</a>{% endif %}
 </div>
 </div>
 <div class="meta mt-16">
@@ -31,13 +32,13 @@ eleventyComputed:
 {% if app.pear %}
 <div class="card mt-16">
 <div class="lbl">With the Pear runtime installed</div>
-<div class="cmd"><code id="cmd">pear run {{ app.pear }}</code><button class="btn" type="button" data-copy="cmd" hidden>Copy</button></div>
+<div class="cmd"><code id="cmd">pear run {{ app.pear }}</code><button class="btn" type="button" data-copy="cmd" hidden>{{ m.icon('copy') }}<span data-copy-label>Copy</span></button></div>
 <p class="muted">New to Pear? <a href="https://docs.pears.com" rel="noopener">Install the runtime first</a>. The app is fetched from peers, not from this site.</p>
 </div>
 {% endif %}
 {% if app.get.length %}
 <div class="rows{% if app.pear %} mt-16{% endif %}">
-{% for g in app.get %}<a class="row" href="{{ g.url }}" rel="noopener"><span class="name plainname">{{ g.label }}</span><span class="text muted mono">{{ g.url | replace("https://", "") }}</span></a>{% endfor %}
+{% for g in app.get %}<a class="row" href="{{ g.url }}" rel="noopener"><span class="name plainname withico">{{ m.icon(g.icon) }}{{ g.label }}</span><span class="text muted mono">{{ g.url | replace("https://", "") }}</span></a>{% endfor %}
 </div>
 {% endif %}
 </section>
