@@ -12,7 +12,7 @@ description: List your app on Holepunch Apps. Fill in a short form, or let your 
 </div>
 
 <div class="tiles">
-<div class="card"><div class="n">1</div><strong>Fill in the form</strong><p class="muted">By hand, or let your AI agent collect the details from your repository.</p></div>
+<div class="card"><div class="n">1</div><strong>Fill in the form</strong><p class="muted">By hand, or let your AI agent collect the details from your repository. Then add your screenshots on GitHub.</p></div>
 <div class="card"><div class="n">2</div><strong>A pull request is opened for you</strong><p class="muted">Automatic checks run and you get a preview link of your page.</p></div>
 <div class="card"><div class="n">3</div><strong>A maintainer approves it</strong><p class="muted">Every listing is reviewed by a person. Once merged, the site rebuilds and your app is listed a minute or two later.</p></div>
 </div>
@@ -59,7 +59,12 @@ description: List your app on Holepunch Apps. Fill in a short form, or let your 
 <fieldset><legend class="lbl">Platforms</legend>
 <div class="checks">{% for p in registry.platformOptions %}<label><input type="checkbox" name="platforms" value="{{ p.id }}" data-label="{{ p.name }}"> {{ p.name }}</label>{% endfor %}</div>
 </fieldset>
-<div class="divide"><strong>Icon and screenshots</strong><p class="muted mt-0">Add them on the next step by dragging images into the GitHub form. Icon: square, 512 px, PNG, 100 KB at most. Up to four screenshots, 300 KB each.</p></div>
+<div class="divide"><strong>Screenshots and icon</strong>
+<p class="muted mt-0">You add these on the next step, by dragging images into the GitHub form. Have them ready:</p>
+<ul class="muted">
+<li><strong>Up to {{ registry.limits.screenshots }} screenshots</strong>, from a desktop or a phone, or a mix. PNG, JPEG or WebP, {{ registry.limits.screenshotKb }} KB each at most. They appear in the order you add them, and the first one is shown on the home page.</li>
+<li><strong>One icon</strong>: square, 512 px, PNG, {{ registry.limits.iconKb }} KB at most.</li>
+</ul></div>
 <div class="btns"><a class="btn btn-primary" id="continue" href="{{ registry.issueUrl }}" rel="noopener">Continue on GitHub</a><span class="small muted">Opens the registry's submission form on GitHub with these answers filled in. You need a GitHub account.</span></div>
 </form>
 </section>

@@ -14,7 +14,7 @@ Use the form at [hpa.zsapping.net/submit](https://hpa.zsapping.net/submit/), or 
 
 The site has no backend, no database and no accounts. Everything is files in this repository.
 
-**Listings** (`apps/`). One folder per app: `app.yml`, plus an optional icon and up to four screenshots. The rules are in `lib/validate.js`, and published for other tools as `schema/app.schema.json`.
+**Listings** (`apps/`). One folder per app: `app.yml`, plus an optional icon and up to five screenshots. The rules are in `lib/validate.js`, and published for other tools as `schema/app.schema.json`.
 
 **Submission** (`.github/`). The form on the site sends nothing to the site. It opens a pre-filled GitHub issue (`ISSUE_TEMPLATE/submit-app.yml`). The `Submission` workflow reads the issue, checks it, and opens a pull request that adds the listing. If something is wrong it says so in a comment on the issue, and runs again when the issue is edited.
 

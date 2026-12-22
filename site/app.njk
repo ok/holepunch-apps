@@ -45,7 +45,8 @@ eleventyComputed:
 {% if app.shots.length %}
 <section>
 <h2>Screenshots</h2>
-<div class="shots">{% for s in app.shots %}<img src="{{ s.url }}" alt="{{ s.alt }}" loading="lazy">{% endfor %}</div>
+<div class="shots" role="group" aria-label="Screenshots of {{ app.name }}" tabindex="0">{% for s in app.shots %}<a class="shot-{{ s.shape }}" href="{{ s.url }}"><img src="{{ s.url }}" alt="{{ s.alt }}" width="{{ s.width }}" height="{{ s.height }}" loading="lazy"></a>{% endfor %}</div>
+{% if app.shots.length > 1 %}<p class="muted small">Scroll sideways for more. Select a picture to see it larger.</p>{% endif %}
 </section>
 {% endif %}
 
@@ -90,3 +91,4 @@ eleventyComputed:
 </aside>
 </div>
 <script type="module" src="/js/copy.js"></script>
+<script type="module" src="/js/shots.js"></script>

@@ -1,5 +1,5 @@
 import { build } from '../../lib/apps.js'
-import { SITE, CATEGORIES, PLATFORMS } from '../../lib/config.js'
+import { SITE, CATEGORIES, PLATFORMS, LIMITS } from '../../lib/config.js'
 import { PROMPT } from '../../lib/prompt.js'
 
 export default () => {
@@ -9,7 +9,8 @@ export default () => {
   const pub = data.apps.map((a) => ({
     slug: a.slug, name: a.name, tagline: a.tagline, description: a.description, author: a.author, category: a.category, platforms: a.platforms,
     pear: a.pear, get: a.get, source: a.source, website: a.website, license: a.license, built_with: a.built_with || [], maintainers: a.maintainers,
-    added: a.added, claimed: a.claimed, url: SITE.url + a.path, icon: a.iconUrl && SITE.url + a.iconUrl
+    added: a.added, claimed: a.claimed, url: SITE.url + a.path, icon: a.iconUrl && SITE.url + a.iconUrl,
+    screenshots: a.shots.map((s) => ({ url: SITE.url + s.url, width: s.width, height: s.height }))
   }))
   const newest = [...data.apps].sort((x, y) => y.added.localeCompare(x.added) || x.name.localeCompare(y.name)).slice(0, 50)
   const feed = `<?xml version="1.0" encoding="utf-8"?>
@@ -34,6 +35,7 @@ ${newest.map((a) => `<entry>
     ...data,
     site: SITE,
     prompt: PROMPT,
+    limits: { screenshots: LIMITS.screenshots, screenshotKb: LIMITS.screenshot / 1024, iconKb: LIMITS.icon / 1024 },
     categoryOptions: Object.entries(CATEGORIES).map(([id, name]) => ({ id, name })),
     platformOptions: Object.entries(PLATFORMS).map(([id, name]) => ({ id, name })),
     issueUrl: `https://github.com/${SITE.repo}/issues/new?template=submit-app.yml`,
