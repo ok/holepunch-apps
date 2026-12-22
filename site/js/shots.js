@@ -49,7 +49,7 @@ if (links.length && typeof HTMLDialogElement === 'function') {
     return img
   }
 
-  // What the video looks like when the visitor arrives at it with Previous or Next: our own picture and a play button.
+  // What the video looks like when the visitor arrives at it with Previous or Next: our copy of its thumbnail and a play button.
   // Stepping through the pieces must never start YouTube; only pressing play does.
   function poster (a) {
     const button = el('button', 'viewer-play')
