@@ -111,9 +111,16 @@ dl.facts { margin:8px 0 0; display:grid; grid-template-columns:auto 1fr; gap:8px
 dialog.viewer { width:100vw; height:100vh; max-width:none; max-height:none; margin:0; padding:16px; border:0; background:rgba(8,10,14,.88); color:#fff; }
 dialog.viewer[open] { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
 dialog.viewer::backdrop { background:transparent; }
+.viewer-stage { display:flex; align-items:center; justify-content:center; width:100%; min-height:0; }
 dialog.viewer img { display:block; width:auto; height:auto; max-width:100%; max-height:calc(100vh - 110px); min-height:0; object-fit:contain; border-radius:10px; }
 .viewer-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; }
 .viewer-bar .small { min-width:64px; text-align:center; }
+/* Video: the first piece of the strip when a listing has one. A 16:9 panel with a play button over one of our own pictures. */
+.shots a.shot-video { position:relative; width:min(640px,82vw); aspect-ratio:16/9; overflow:hidden; border:1px solid var(--line); background:var(--soft); color:var(--ink); }
+.shots a.shot-video img { width:100%; height:100%; object-fit:cover; object-position:top left; border:0; border-radius:0; opacity:.5; }
+.shot-video .play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:inline-flex; align-items:center; gap:8px; padding:12px 18px 12px 14px; border-radius:999px; background:var(--ink); color:var(--bg); font-weight:600; white-space:nowrap; }
+a.shot-video:hover { text-decoration:none; } a.shot-video:hover .play { opacity:.88; }
+dialog.viewer iframe { display:block; width:min(100%,calc((100vh - 110px) * 16 / 9)); aspect-ratio:16/9; border:0; border-radius:10px; background:#000; }
 /* Card cover: one desktop screenshot edge to edge, or up to three phone screenshots side by side, cut off at the bottom. */
 .card > .cover { display:flex; justify-content:center; gap:10px; aspect-ratio:16/10; margin:-18px -20px 4px; overflow:hidden; background:var(--soft); border-bottom:1px solid var(--line); border-radius:9px 9px 0 0; }
 .cover img { display:block; }

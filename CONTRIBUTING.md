@@ -26,6 +26,7 @@ get:
   - label: "App Store"
     url: https://apps.apple.com/app/your-app
 source: https://github.com/you/orchard-notes   # optional
+video: https://www.youtube.com/watch?v=XXXXXXXXXXX   # optional, one YouTube link
 website: https://example.com                   # optional
 license: Apache-2.0                            # optional, SPDX id
 built_with: [hyperswarm, autobase, corestore]  # modules from the stack, as named on npm

@@ -6,12 +6,14 @@ const platforms = () => [...form.querySelectorAll('input[name=platforms]')]
 const list = (v) => v.replace(/[[\]]/g, '').split(',').map((x) => x.trim()).filter(Boolean)
 const slugify = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40)
 const isPear = (v) => /^pear:\/\/[A-Za-z0-9][A-Za-z0-9._\-/]*$/.test(v)
+// Same forms as videoId in lib/validate.js, which has the final say.
+const isVideo = (v) => /^https:\/\/((www\.|m\.)?youtube\.com\/(watch\?(.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/|www\.youtube-nocookie\.com\/embed\/)[A-Za-z0-9_-]{11}/.test(v)
 const isHttps = (v) => { try { return new URL(v).protocol === 'https:' } catch { return false } }
 const chip = (el, tone, text) => { el.className = `chip chip-${tone}`; el.textContent = text }
 const quote = (v) => JSON.stringify(v)
 
 function update () {
-  const v = Object.fromEntries(['name', 'tagline', 'pear', 'get', 'built_with', 'license', 'source'].map((k) => [k, field(k).value.trim()]))
+  const v = Object.fromEntries(['name', 'tagline', 'pear', 'get', 'built_with', 'license', 'source', 'video'].map((k) => [k, field(k).value.trim()]))
   const category = field('category')
   const chosen = platforms().filter((p) => p.checked)
   const pearBad = v.pear !== '' && !isPear(v.pear)
@@ -34,6 +36,7 @@ function update () {
   if (isPear(v.pear)) lines.push(`pear: ${v.pear}`)
   if (isHttps(v.get)) lines.push('get:', '  - label: Download', `    url: ${v.get}`)
   if (isHttps(v.source)) lines.push(`source: ${v.source}`)
+  if (isVideo(v.video)) lines.push(`video: ${v.video}`)
   if (v.license) lines.push(`license: ${quote(v.license)}`)
   lines.push(`built_with: [${list(v.built_with).join(', ')}]`, 'maintainers: [your-github-name]', 'added: "the day it is merged"')
   $('p-yaml').textContent = lines.join('\n')
@@ -41,7 +44,7 @@ function update () {
   // Field ids of .github/ISSUE_TEMPLATE/submit-app.yml. GitHub fills a field from a query parameter of the same name.
   const link = $('continue')
   const url = new URL(link.href)
-  const params = { title: v.name ? `Submit: ${v.name}` : '', name: v.name, tagline: v.tagline, pear: v.pear, get: v.get, category: category.selectedOptions[0].textContent, platforms: chosen.map((p) => p.dataset.label).join(', '), built_with: list(v.built_with).join(', '), source: v.source, license: v.license }
+  const params = { title: v.name ? `Submit: ${v.name}` : '', name: v.name, tagline: v.tagline, pear: v.pear, get: v.get, category: category.selectedOptions[0].textContent, platforms: chosen.map((p) => p.dataset.label).join(', '), built_with: list(v.built_with).join(', '), source: v.source, license: v.license, video: v.video }
   for (const [k, value] of Object.entries(params)) value ? url.searchParams.set(k, value) : url.searchParams.delete(k)
   link.href = url.href
 }
@@ -55,7 +58,7 @@ function paste () {
     if (!m || !m[2]) continue
     const key = m[1]
     const value = m[2].replace(/^["']|["']$/g, '')
-    if (['name', 'tagline', 'pear', 'get', 'license', 'source'].includes(key)) { field(key).value = key === 'tagline' ? value.slice(0, 120) : value; found++ }
+    if (['name', 'tagline', 'pear', 'get', 'license', 'source', 'video'].includes(key)) { field(key).value = key === 'tagline' ? value.slice(0, 120) : value; found++ }
     else if (key === 'built_with') { field('built_with').value = list(value).join(', '); found++ }
     else if (key === 'category') {
       const option = [...field('category').options].find((o) => o.value === value.toLowerCase() || o.textContent.toLowerCase() === value.toLowerCase())

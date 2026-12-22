@@ -5,11 +5,12 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# No third-party requests are possible from any page.
+# No third-party requests are possible from any page, with one exception: a frame from youtube-nocookie.com,
+# which an app page creates only when a visitor presses play on a listing's video.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    Content-Security-Policy = "default-src 'self'; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
     Referrer-Policy = "no-referrer"
     X-Content-Type-Options = "nosniff"
     Permissions-Policy = "interest-cohort=()"

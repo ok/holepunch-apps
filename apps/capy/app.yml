@@ -12,6 +12,7 @@ get:
     url: https://capy.ciranda.dev/downloads
 source: https://github.com/ciranda-dev/capy
 website: https://capy.ciranda.dev
+video: https://www.youtube.com/watch?v=WLAMltu6MjI
 license: AGPL-3.0
 built_with: [pear-runtime, hyperdht, blind-pairing, blind-peer, bare-fs, bare-net, bare-crypto, b4a]
 added: "2026-12-21"

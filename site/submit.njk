@@ -56,6 +56,7 @@ description: List your app on Holepunch Apps. Fill in a short form, or let your 
 <div><label class="lbl" for="f-license">License <span>· optional</span></label><input class="field" id="f-license" name="license" type="text" maxlength="40" placeholder="For example Apache-2.0"></div>
 </div>
 <div><label class="lbl" for="f-source">Source repository <span>· optional</span></label><input class="field" id="f-source" name="source" type="url" placeholder="https://github.com/you/app"></div>
+<div><label class="lbl" for="f-video">Video <span>· optional</span></label><input class="field" id="f-video" name="video" type="url" placeholder="https://www.youtube.com/watch?v="><p class="hint">One YouTube link that shows the app. It plays on your page only when a visitor presses play.</p></div>
 <fieldset><legend class="lbl">Platforms</legend>
 <div class="checks">{% for p in registry.platformOptions %}<label><input type="checkbox" name="platforms" value="{{ p.id }}" data-label="{{ p.name }}"> {{ p.name }}</label>{% endfor %}</div>
 </fieldset>

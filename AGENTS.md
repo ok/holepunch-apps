@@ -24,7 +24,7 @@ npm start          # local server with live reload
 | --- | --- |
 | `apps/<slug>/app.yml` | One listing. Optional `icon.*` and `screenshot-1..5.*` beside it. |
 | `lib/config.js` | Site name, URL, repository, categories, platforms, size limits. The one place these are defined. |
-| `lib/validate.js` | The rules for a listing. The single source of truth. |
+| `lib/validate.js` | The rules for a listing. The single source of truth. Also reads the id out of a listing's YouTube link. |
 | `lib/apps.js` | Reads and checks `apps/`, shapes the data for the templates. |
 | `lib/issue.js` | Turns a submission issue's body into a listing. |
 | `lib/image.js` | Reads an image's kind and pixel size from its bytes; the rules for a screenshot. |
@@ -87,7 +87,7 @@ Do not add new `claimed: false` listings unless the maintainer asks for it in th
 - **Everything from a submission is untrusted text**: issue bodies, `app.yml` values, images. It reaches scripts through environment variables, never through a shell command line or a workflow expression inside `run:`. Templates escape it; the only formatting allowed through is `code` spans, by the `inline` filter. Images are judged by their first bytes and SVG is never accepted from an issue.
 - **No `pull_request_target` workflows.** GitHub blocks that trigger on public repositories by default, and allowing it is a security setting only the maintainer changes. A workflow that needs to write to a pull request from a fork is not worth it here: do the check by hand instead, as `npm run owner-check` does.
 - **Workflows start with `permissions: {}`** and each job asks for the least it needs.
-- **No requests to other hosts from any page.** No analytics, cookies, web fonts, embeds or third-party scripts. The content security policy in `netlify.toml` enforces this; do not loosen it. No inline scripts or inline styles either, for the same reason.
+- **No requests to other hosts from any page, with one exception.** No analytics, cookies, web fonts or third-party scripts. The exception is a listing's video: one frame from `www.youtube-nocookie.com`, created by `site/js/shots.js` only when a visitor presses play. Until then the page asks nothing of YouTube, and the picture behind the play button is our own, never YouTube's thumbnail. The content security policy in `netlify.toml` allows that one frame host and nothing else; do not loosen it further, and do not add a second video host without the maintainer asking. No inline scripts or inline styles either, for the same reason.
 - **Pages work without JavaScript.** Search, the filter and the form builder add to a page that is already usable; anything they reveal starts `hidden` and has a fallback.
 - **Addresses are permanent.** `/apps/<slug>/`, `/apps.json`, `/feed.xml`, `/schema/app.json` and `/submit/prompt.txt` are linked from outside and read by other people's tools. Never rename a slug or move one of these. In `/apps.json`, add fields; do not rename or remove them.
 - **Plain language.** Error messages, bot comments and page copy are read by app authors, not by us. Say what is wrong and what to do, with no internal terms.
