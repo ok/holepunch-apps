@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="{{ registry.site.name }}">
 <meta property="og:title" content="{{ title }} · {{ registry.site.name }}">
 <meta property="og:description" content="{{ pageDescription }}">
-<meta property="og:url" content="{{ registry.site.url }}{{ page.url }}">
+<meta property="og:url" content="{{ registry.deployed }}{{ page.url }}">
 {% set preview = (app and app.social) or registry.card %}
 <meta property="og:image" content="{{ preview.image }}">
 {% if preview.width %}<meta property="og:image:width" content="{{ preview.width }}">

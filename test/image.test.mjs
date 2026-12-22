@@ -65,3 +65,14 @@ test('the picture for a shared link comes from what the listing has', async () =
   assert.equal(social({ name: 'X', shots: [tall], iconUrl: '/apps/x/icon.svg' }), null)
   assert.equal(social({ name: 'X', shots: [], iconUrl: null }), null)
 })
+
+test('a shared link names its picture at the address the build is deployed at', async () => {
+  const { deployedUrl } = await import('../lib/config.js')
+  const { social } = await import('../lib/apps.js')
+  assert.equal(deployedUrl({}), 'https://hpa.zsapping.net')
+  assert.equal(deployedUrl({ CONTEXT: 'production', URL: 'https://example.netlify.app', DEPLOY_PRIME_URL: 'https://main--example.netlify.app' }), 'https://example.netlify.app')
+  assert.equal(deployedUrl({ CONTEXT: 'deploy-preview', URL: 'https://example.netlify.app', DEPLOY_PRIME_URL: 'https://deploy-preview-9--example.netlify.app/' }), 'https://deploy-preview-9--example.netlify.app')
+  for (const bad of ['http://example.netlify.app', 'javascript:alert(1)', 'https://user:pw@example.netlify.app', 'not a url', '']) assert.equal(deployedUrl({ CONTEXT: 'production', URL: bad }), 'https://hpa.zsapping.net', bad)
+  const icon = social({ name: 'X', shots: [], iconUrl: '/apps/x/icon.png' }, 'https://deploy-preview-9--example.netlify.app')
+  assert.equal(icon.image, 'https://deploy-preview-9--example.netlify.app/apps/x/icon.png')
+})
