@@ -1,0 +1,17 @@
+name: Workflow Test App
+tagline: A made-up app that only tests the submission process.
+category: developer-tools
+platforms:
+  - desktop
+  - terminal
+get:
+  - label: GitHub
+    url: https://github.com/ok/holepunch-apps
+source: https://github.com/ok/holepunch-apps
+license: Apache-2.0
+built_with:
+  - hyperswarm
+  - hypercore
+maintainers:
+  - ok
+added: 2026-12-22
