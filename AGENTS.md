@@ -50,7 +50,7 @@ These are not discoverable from any one file, and getting one without the others
 - **A category or platform.** `lib/config.js` · the `enum` in `schema/app.schema.json` · the dropdown options or the description in the issue form. The site form and the prompt read `lib/config.js` and follow by themselves.
 - **The issue form's labels and ids.** `lib/issue.js` finds fields by their **label text**, and `site/js/submit.js` pre-fills them by their **id**. Rename either and submissions arrive empty with no error.
 - **Size limits and the number of screenshots.** `lib/config.js` holds the numbers. `site/submit.njk` and the prompt read them; the issue form, `CONTRIBUTING.md`, `README.md` and the file-name pattern in `eleventy.config.js` repeat them.
-- **Site name, domain or repository.** `lib/config.js`, plus the literal addresses in `README.md`, `CONTRIBUTING.md`, `schema/app.schema.json` (`$id`), `.github/ISSUE_TEMPLATE/config.yml` and `.github/CODEOWNERS`.
+- **Site name, domain or repository.** `lib/config.js`, the site's share card (`scripts/site-card.html` and the picture made from it), plus the literal addresses in `README.md`, `CONTRIBUTING.md`, `schema/app.schema.json` (`$id`), `.github/ISSUE_TEMPLATE/config.yml` and `.github/CODEOWNERS`.
 
 ## Reviewing a submission
 
@@ -74,6 +74,7 @@ Do not add new `claimed: false` listings unless the maintainer asks for it in th
 - **Holepunch Report links.** A "Built with" module links to the report only if its name is in `data/holepunch-repos.json`. The report gains pages over time, so refresh the list now and then: `npm run sync-repos -- /path/to/holepunch-report/data/repos.json`. The report lives at `/Users/oliver/Code/holepunch-report` on the maintainer's machine.
 - **Dead listings.** Nothing checks that links still respond. When a link is reported dead, ask the listing's maintainers in an issue before removing anything.
 - **Design system.** `ui/` is a superset of the report's `site/css/site.css` and keeps its class names, so the report can adopt it unchanged. Do not rename or remove a class the report uses. A change to the shared look belongs in `ui/`, never in a page-level style.
+- **Link previews.** Every page names a picture for chat and social apps to show when it is shared. An app page uses the listing's first desktop screenshot, else its icon, else the site's own card (`lib/apps.js`, `social`). The site's card is `site/icons/card.png`, made from `scripts/site-card.html`; remake it when the site's name, headline or domain changes. Nothing is drawn during the build, so there is no image library to keep.
 - **Dependencies.** Keep them at two: `js-yaml` and Eleventy. Adding a third needs a reason stated in the pull request.
 - **Action versions and Node.** `.github/workflows/` and `netlify.toml` pin Node 22; move them together.
 

@@ -35,6 +35,7 @@ ${newest.map((a) => `<entry>
     ...data,
     site: SITE,
     prompt: PROMPT,
+    card: { image: `${SITE.url}/icons/card.png`, width: 1200, height: 630, alt: `${SITE.name}: apps built on the Holepunch stack`, card: 'summary_large_image' },
     limits: { screenshots: LIMITS.screenshots, screenshotKb: LIMITS.screenshot / 1024, iconKb: LIMITS.icon / 1024 },
     categoryOptions: Object.entries(CATEGORIES).map(([id, name]) => ({ id, name })),
     platformOptions: Object.entries(PLATFORMS).map(([id, name]) => ({ id, name })),
