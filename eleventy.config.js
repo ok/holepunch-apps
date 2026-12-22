@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const OUT = '_site'
-const IMAGE = /^(icon|screenshot-[1-4])\.(png|jpg|webp|svg)$/
+const IMAGE = /^(icon|screenshot-\d)\.(png|jpg|webp|svg)$/
 const escape = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 
 export default function (eleventyConfig) {

@@ -46,7 +46,8 @@ Added for Holepunch Apps:
 - `.btn-primary`: one filled button per page, for the main action. `.btn[aria-pressed="true"]` looks the same, for filter buttons.
 - `.tile` (`.sm`, `.lg`, `.tile-accent`, `.tile-info`): an app icon, or its first letter.
 - `.field`, `.form`, `.pair`, `.checks`, `.hint`: form fields with a label above, a hint below and a status chip.
-- `.cmd`, `pre.code`, `dl.facts`, `.shots`: a command line with a copy button, a code block, a facts list, a screenshot grid.
+- `.cmd`, `pre.code`, `dl.facts`, `.shots`: a command line with a copy button, a code block, a facts list, a strip of screenshots that scrolls sideways (`a.shot-wide` for desktop pictures, `a.shot-tall` for phone ones).
+- `.cover`, inside a `.card`: the picture above a card's text. `.cover-wide` holds one desktop screenshot, `.cover-tall` up to three phone screenshots.
 
 ## Using it in another site
 

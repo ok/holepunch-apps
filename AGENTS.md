@@ -22,11 +22,12 @@ npm start          # local server with live reload
 
 | Path | What it is |
 | --- | --- |
-| `apps/<slug>/app.yml` | One listing. Optional `icon.*` and `screenshot-1..4.*` beside it. |
+| `apps/<slug>/app.yml` | One listing. Optional `icon.*` and `screenshot-1..5.*` beside it. |
 | `lib/config.js` | Site name, URL, repository, categories, platforms, size limits. The one place these are defined. |
 | `lib/validate.js` | The rules for a listing. The single source of truth. |
 | `lib/apps.js` | Reads and checks `apps/`, shapes the data for the templates. |
 | `lib/issue.js` | Turns a submission issue's body into a listing. |
+| `lib/image.js` | Reads an image's kind and pixel size from its bytes; the rules for a screenshot. |
 | `lib/prompt.js` | The prompt authors give their own AI agent. |
 | `scripts/` | `validate`, `issue-to-listing` (run by the Submission workflow), `owner-update`, `sync-repos`. |
 | `schema/app.schema.json` | The rules again, as JSON Schema, for other tools. |
@@ -48,7 +49,7 @@ These are not discoverable from any one file, and getting one without the others
 - **A listing field.** `lib/validate.js` (rule and the `KEYS` list) · `schema/app.schema.json` · `lib/issue.js` (`LABELS`, `toListing`) · `.github/ISSUE_TEMPLATE/submit-app.yml` · `site/submit.njk` and `site/js/submit.js` (form, preview, the query parameters, the paste parser) · `lib/prompt.js` · `CONTRIBUTING.md` · a test.
 - **A category or platform.** `lib/config.js` · the `enum` in `schema/app.schema.json` · the dropdown options or the description in the issue form. The site form and the prompt read `lib/config.js` and follow by themselves.
 - **The issue form's labels and ids.** `lib/issue.js` finds fields by their **label text**, and `site/js/submit.js` pre-fills them by their **id**. Rename either and submissions arrive empty with no error.
-- **Size limits.** `lib/config.js` holds the numbers; the wording in `site/submit.njk`, the issue form and `CONTRIBUTING.md` repeats them.
+- **Size limits and the number of screenshots.** `lib/config.js` holds the numbers. `site/submit.njk` and the prompt read them; the issue form, `CONTRIBUTING.md`, `README.md` and the file-name pattern in `eleventy.config.js` repeat them.
 - **Site name, domain or repository.** `lib/config.js`, plus the literal addresses in `README.md`, `CONTRIBUTING.md`, `schema/app.schema.json` (`$id`), `.github/ISSUE_TEMPLATE/config.yml` and `.github/CODEOWNERS`.
 
 ## Reviewing a submission

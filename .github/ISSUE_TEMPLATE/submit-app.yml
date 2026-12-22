@@ -89,7 +89,7 @@ body:
     id: screenshots
     attributes:
       label: Screenshots
-      description: Optional. Drag up to four PNG, JPEG or WebP images in here, 300 KB each at most.
+      description: Recommended. Drag up to five images in here, from a desktop or a phone, in the order they should appear. The first one is shown on the home page. PNG, JPEG or WebP, 500 KB each at most.
   - type: checkboxes
     id: confirm
     attributes:

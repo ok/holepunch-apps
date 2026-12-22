@@ -35,7 +35,7 @@ added: "2026-12-21"                            # today's date, quoted
 
 3. Optionally add images to the same folder:
    - `icon.png` (or `.webp`, `.svg`): square, 512 px, 100 KB at most.
-   - `screenshot-1.png` to `screenshot-4.png` (or `.jpg`, `.webp`): 300 KB each at most.
+   - `screenshot-1.png` to `screenshot-5.png` (or `.jpg`, `.webp`): 500 KB each at most. Desktop or phone screenshots, or a mix; the shorter side at least 320 px. They appear in number order, and the first one is shown on the home page.
 4. Run `npm ci && npm run validate`.
 5. Open a pull request. You get a preview link of your page, and a maintainer reviews and merges it.
 
