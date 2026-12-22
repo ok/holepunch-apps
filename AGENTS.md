@@ -49,8 +49,8 @@ npm start          # local server with live reload
 These are not discoverable from any one file, and getting one without the others breaks submissions silently.
 
 - **A listing field.** `lib/validate.js` (rule and the `KEYS` list) · `schema/app.schema.json` · `lib/issue.js` (`LABELS`, `toListing`) · `.github/ISSUE_TEMPLATE/submit-app.yml` · `site/submit.njk` and `site/js/submit.js` (form, preview, the query parameters, the paste parser) · `lib/prompt.js` · `CONTRIBUTING.md` · a test.
-- **A category or platform.** `lib/config.js` · the `enum` in `schema/app.schema.json` · the dropdown options or the description in the issue form. The site form and the prompt read `lib/config.js` and follow by themselves.
-- **The issue form's labels and ids.** `lib/issue.js` finds fields by their **label text**, and `site/js/submit.js` pre-fills them by their **id**. Rename either and submissions arrive empty with no error.
+- **A category or platform.** `lib/config.js` · the `enum` in `schema/app.schema.json` · the descriptions in the issue form. The site form and the prompt read `lib/config.js` and follow by themselves.
+- **The issue form's labels and ids.** `lib/issue.js` finds fields by their **label text**, and `site/js/submit.js` pre-fills them by their **id**. Rename either and submissions arrive empty with no error. Every field the site fills must be an `input` or a `textarea`: GitHub ignores the link's value for a dropdown.
 - **Size limits and the number of screenshots.** `lib/config.js` holds the numbers. `site/submit.njk` and the prompt read them; the issue form, `CONTRIBUTING.md`, `README.md` and the file-name pattern in `eleventy.config.js` repeat them.
 - **Site name, domain or repository.** `lib/config.js`, the site's share card (`scripts/site-card.html` and the picture made from it), plus the literal addresses in `README.md`, `CONTRIBUTING.md`, `schema/app.schema.json` (`$id`), `.github/ISSUE_TEMPLATE/config.yml` and `.github/CODEOWNERS`.
 

@@ -57,7 +57,7 @@ description: List your app on Holepunch Apps. Fill in a short form, or let your 
 <p class="small mt-0"><span id="link-state" class="chip chip-neutral">Needed</span> <span class="muted">At least one way to get the app. More can be added later in the listing file.</span></p>
 <div><label class="lbl" for="f-built">Built with</label><input class="field mono" id="f-built" name="built_with" type="text" placeholder="hyperswarm, autobase"><p class="hint">The Pear, Bare or Hypercore-stack modules your app uses, separated by commas. This is what makes it eligible, and it links your page to their changes on Holepunch Report.</p></div>
 <div class="pair">
-<div><label class="lbl" for="f-category">Category</label><select class="field" id="f-category" name="category">{% for c in registry.categoryOptions %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>
+<div><label class="lbl" for="f-category">Category</label><select class="field" id="f-category" name="category"><option value="">Choose one</option>{% for c in registry.categoryOptions %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></div>
 <div><label class="lbl" for="f-license">License <span>· optional</span></label><input class="field" id="f-license" name="license" type="text" maxlength="40" placeholder="For example Apache-2.0"></div>
 </div>
 <div class="pair">
