@@ -43,7 +43,7 @@ The exact rules are in [`schema/app.schema.json`](schema/app.schema.json).
 
 ## Change or remove a listing
 
-Edit or delete the files in your folder and open a pull request. If you are named in the listing's `maintainers`, the pull request is labelled "owner update".
+Edit or delete the files in your folder and open a pull request. A maintainer of the registry reviews it, and checks that you are named in the listing's `maintainers`.
 
 ## Claim a listing the registry added
 

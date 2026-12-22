@@ -7,7 +7,8 @@
     "test": "node --test",
     "build": "node scripts/validate.mjs && eleventy",
     "start": "eleventy --serve",
-    "sync-repos": "node scripts/sync-repos.mjs"
+    "sync-repos": "node scripts/sync-repos.mjs",
+    "owner-check": "node scripts/owner-check.mjs"
   },
   "dependencies": {
     "js-yaml": "^4.1.0"
