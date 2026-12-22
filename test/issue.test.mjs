@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { fields, toListing, toYaml, slugify, getLabel, imageType } from '../lib/issue.js'
+import { fields, toListing, toYaml, slugify, getLabel, imageType, iconLink } from '../lib/issue.js'
 import { validate } from '../lib/validate.js'
 import { parse } from '../lib/apps.js'
 
@@ -53,7 +53,7 @@ test('an issue body becomes a valid listing', () => {
   assert.deepEqual(l.app.platforms, ['desktop', 'ios'])
   assert.deepEqual(l.app.built_with, ['hyperswarm', 'autobase'])
   assert.deepEqual(l.app.get, [{ label: 'App Store', url: 'https://apps.apple.com/app/id1' }])
-  assert.deepEqual(l.icon, ['https://github.com/user-attachments/assets/01234567-89ab-cdef-0123-456789abcdef'])
+  assert.equal(l.icon, 'https://github.com/user-attachments/assets/01234567-89ab-cdef-0123-456789abcdef')
   assert.deepEqual(parse(toYaml(l.app)), l.app)
 })
 
@@ -71,4 +71,16 @@ test('helpers', () => {
   assert.equal(getLabel('https://notgithub.com/a'), 'Download')
   assert.equal(imageType(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0])), 'png')
   assert.equal(imageType(Buffer.from('<svg onload=alert(1)>')), null)
+})
+
+test('an icon can be a link', () => {
+  assert.equal(iconLink('https://example.com/icon.png'), 'https://example.com/icon.png')
+  assert.equal(iconLink('![icon](https://example.com/icon.png?v=2)'), 'https://example.com/icon.png?v=2')
+  assert.equal(iconLink('https://github.com/a/b/blob/main/img/icon.png'), 'https://github.com/a/b/raw/main/img/icon.png')
+  const read = (icon) => toListing(`### Icon\n\n${icon}`, { author: 'a', date: '2026-12-21' })
+  for (const bad of ['http://example.com/icon.png', 'icon.png', 'https://user:pw@example.com/i.png']) {
+    assert.equal(read(bad).icon, null, bad)
+    assert.equal(read(bad).iconUnread, true, bad)
+  }
+  assert.equal(read('_No response_').iconUnread, false)
 })

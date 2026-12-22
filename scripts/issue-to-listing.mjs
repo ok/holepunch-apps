@@ -3,7 +3,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { toListing, toYaml } from '../lib/issue.js'
-import { imageType, screenshotProblems } from '../lib/image.js'
+import { imageType, iconProblems, screenshotProblems } from '../lib/image.js'
+import { download } from '../lib/download.js'
 import { validate, SLUG } from '../lib/validate.js'
 import { read } from '../lib/apps.js'
 import { SITE, LIMITS } from '../lib/config.js'
@@ -13,23 +14,14 @@ const root = path.resolve(import.meta.dirname, '..')
 const out = (k, v) => GITHUB_OUTPUT ? fs.appendFileSync(GITHUB_OUTPUT, `${k}=${v}\n`) : console.log(`${k}=${v}`)
 const code = (s) => '`' + String(s).replace(/`/g, "'") + '`'
 
-async function download (url, limit, shot) {
-  const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(20000) })
-  if (!res.ok) throw new Error('could not be downloaded')
-  const buf = Buffer.from(await res.arrayBuffer())
-  if (buf.length > limit) throw new Error(`is larger than ${limit / 1024} KB`)
-  const type = imageType(buf)
-  if (!type) throw new Error('is not a PNG, JPEG or WebP image')
-  if (shot) { const [problem] = screenshotProblems(buf); if (problem) throw new Error(problem) }
-  return { buf, type }
-}
-
 const listing = toListing(ISSUE_BODY, { author: ISSUE_AUTHOR, date: new Date().toISOString().slice(0, 10) })
 const { slug, app } = listing
 const problems = validate(app, slug)
 const folder = path.join(root, 'apps', slug)
 let created = false
 let shots = 0
+
+if (listing.iconUnread) problems.push('The Icon field has no picture and no https link in it. Add one, or leave the field empty.')
 
 if (SLUG.test(slug) && fs.existsSync(folder)) {
   problems.push(`An app is already listed as ${code(slug)}. To change it, use the "Edit this listing" link on its page.`)
@@ -39,12 +31,14 @@ if (!problems.length) {
   fs.mkdirSync(folder, { recursive: true })
   created = true
   fs.writeFileSync(path.join(folder, 'app.yml'), toYaml(app))
-  const images = [[listing.icon[0], 'icon', LIMITS.icon], ...listing.screenshots.map((u, i) => [u, `screenshot-${i + 1}`, LIMITS.screenshot])]
+  const images = [[listing.icon, 'icon', LIMITS.icon], ...listing.screenshots.map((u, i) => [u, `screenshot-${i + 1}`, LIMITS.screenshot])]
   for (const [url, name, limit] of images) {
     if (!url) continue
     try {
-      const { buf, type } = await download(url, limit, name !== 'icon')
-      fs.writeFileSync(path.join(folder, `${name}.${type}`), buf)
+      const buf = await download(url, limit)
+      const [problem] = name === 'icon' ? iconProblems(buf) : screenshotProblems(buf)
+      if (problem) throw new Error(problem)
+      fs.writeFileSync(path.join(folder, `${name}.${imageType(buf)}`), buf)
       if (name !== 'icon') shots++
     } catch (err) { problems.push(`The ${name.replace('-', ' ')} ${err.message}.`) }
   }
@@ -56,6 +50,9 @@ const ok = problems.length === 0
 const lines = ok
   ? [`Thanks for submitting ${code(app.name)}. Every automatic check passed.`, '',
       'A pull request with your listing is linked below. It gets a preview of your page within a couple of minutes, and a maintainer reviews and merges it by hand.', '',
+      listing.icon
+        ? 'Your icon was added.'
+        : "No icon was given, so your page shows the first letter of the app's name. To add one, put a link to it in the Icon field of this issue, or drag it in.", '',
       shots
         ? `${shots === 1 ? 'One screenshot was' : `${shots} screenshots were`} added${listing.extraScreenshots ? `. Only the first ${LIMITS.screenshots} are used` : ''}.`
         : `No screenshots were attached. Pages with pictures get noticed: drag up to ${LIMITS.screenshots} into the Screenshots field of this issue, from a desktop or a phone.`, '',

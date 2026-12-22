@@ -28,6 +28,7 @@ npm start          # local server with live reload
 | `lib/apps.js` | Reads and checks `apps/`, shapes the data for the templates. |
 | `lib/issue.js` | Turns a submission issue's body into a listing. |
 | `lib/image.js` | Reads an image's kind and pixel size from its bytes; the rules for a screenshot. |
+| `lib/download.js` | Fetches an icon or screenshot named in a submission: https only, named hosts only, size-limited. |
 | `lib/prompt.js` | The prompt authors give their own AI agent. |
 | `scripts/` | `validate`, `issue-to-listing` (run by the Submission workflow), `owner-check` (run by the reviewer, by hand), `sync-repos`. |
 | `schema/app.schema.json` | The rules again, as JSON Schema, for other tools. |
@@ -84,7 +85,7 @@ Do not add new `claimed: false` listings unless the maintainer asks for it in th
 - **No commits or pushes unless asked in the current turn.**
 - **Never merge a pull request, and never add anything that merges automatically.** Merging is the maintainer's alone, and it is the approval. Do not weaken `CODEOWNERS` or branch protection.
 - **No `Co-Authored-By` trailer.** No statement that an AI wrote something, in content, commits or pull requests. (The site's feature that helps authors use their own AI agent is a product feature and is fine to describe.)
-- **Everything from a submission is untrusted text**: issue bodies, `app.yml` values, images. It reaches scripts through environment variables, never through a shell command line or a workflow expression inside `run:`. Templates escape it; the only formatting allowed through is `code` spans, by the `inline` filter. Images are judged by their first bytes and SVG is never accepted from an issue.
+- **Everything from a submission is untrusted text**: issue bodies, `app.yml` values, images. It reaches scripts through environment variables, never through a shell command line or a workflow expression inside `run:`. Templates escape it; the only formatting allowed through is `code` spans, by the `inline` filter. Images are judged by their first bytes and SVG is never accepted from an issue. An icon may be a link to any https host; it is fetched once, by the Submission workflow through `lib/download.js`, and the site only ever shows the copy in `apps/`. Screenshots are taken from GitHub attachments only.
 - **No `pull_request_target` workflows.** GitHub blocks that trigger on public repositories by default, and allowing it is a security setting only the maintainer changes. A workflow that needs to write to a pull request from a fork is not worth it here: do the check by hand instead, as `npm run owner-check` does.
 - **Workflows start with `permissions: {}`** and each job asks for the least it needs.
 - **No requests to other hosts from any page, with one exception.** No analytics, cookies, web fonts or third-party scripts. The exception is a listing's video: one frame from `www.youtube-nocookie.com`, created by `site/js/shots.js` only when a visitor presses play. Until then the page asks nothing of YouTube, and the picture behind the play button is our own, never YouTube's thumbnail. The content security policy in `netlify.toml` allows that one frame host and nothing else; do not loosen it further, and do not add a second video host without the maintainer asking. No inline scripts or inline styles either, for the same reason.

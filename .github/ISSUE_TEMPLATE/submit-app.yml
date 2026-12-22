@@ -90,7 +90,7 @@ body:
     id: icon
     attributes:
       label: Icon
-      description: Optional. Drag one square PNG in here, 512 px, 100 KB at most.
+      description: Optional. An https link straight to the picture, or drag the picture in here. Square PNG or WebP, 512 px, 100 KB at most. It is copied into the registry, so the link does not have to keep working.
   - type: textarea
     id: screenshots
     attributes:

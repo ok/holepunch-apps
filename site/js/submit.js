@@ -13,7 +13,7 @@ const chip = (el, tone, text) => { el.className = `chip chip-${tone}`; el.textCo
 const quote = (v) => JSON.stringify(v)
 
 function update () {
-  const v = Object.fromEntries(['name', 'tagline', 'pear', 'get', 'built_with', 'license', 'source', 'video'].map((k) => [k, field(k).value.trim()]))
+  const v = Object.fromEntries(['name', 'tagline', 'pear', 'get', 'built_with', 'license', 'source', 'video', 'icon'].map((k) => [k, field(k).value.trim()]))
   const category = field('category')
   const chosen = platforms().filter((p) => p.checked)
   const pearBad = v.pear !== '' && !isPear(v.pear)
@@ -44,7 +44,7 @@ function update () {
   // Field ids of .github/ISSUE_TEMPLATE/submit-app.yml. GitHub fills a field from a query parameter of the same name.
   const link = $('continue')
   const url = new URL(link.href)
-  const params = { title: v.name ? `Submit: ${v.name}` : '', name: v.name, tagline: v.tagline, pear: v.pear, get: v.get, category: category.selectedOptions[0].textContent, platforms: chosen.map((p) => p.dataset.label).join(', '), built_with: list(v.built_with).join(', '), source: v.source, license: v.license, video: v.video }
+  const params = { title: v.name ? `Submit: ${v.name}` : '', name: v.name, tagline: v.tagline, pear: v.pear, get: v.get, category: category.selectedOptions[0].textContent, platforms: chosen.map((p) => p.dataset.label).join(', '), built_with: list(v.built_with).join(', '), source: v.source, license: v.license, video: v.video, icon: v.icon }
   for (const [k, value] of Object.entries(params)) value ? url.searchParams.set(k, value) : url.searchParams.delete(k)
   link.href = url.href
 }
@@ -58,7 +58,7 @@ function paste () {
     if (!m || !m[2]) continue
     const key = m[1]
     const value = m[2].replace(/^["']|["']$/g, '')
-    if (['name', 'tagline', 'pear', 'get', 'license', 'source', 'video'].includes(key)) { field(key).value = key === 'tagline' ? value.slice(0, 120) : value; found++ }
+    if (['name', 'tagline', 'pear', 'get', 'license', 'source', 'video', 'icon'].includes(key)) { field(key).value = key === 'tagline' ? value.slice(0, 120) : value; found++ }
     else if (key === 'built_with') { field('built_with').value = list(value).join(', '); found++ }
     else if (key === 'category') {
       const option = [...field('category').options].find((o) => o.value === value.toLowerCase() || o.textContent.toLowerCase() === value.toLowerCase())

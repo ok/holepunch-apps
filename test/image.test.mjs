@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { imageInfo, shape, screenshotProblems } from '../lib/image.js'
+import { imageInfo, shape, screenshotProblems, iconProblems } from '../lib/image.js'
 import { toListing } from '../lib/issue.js'
 import { LIMITS } from '../lib/config.js'
 
@@ -45,6 +45,15 @@ test('a screenshot that would break the page is refused in plain words', () => {
   assert.match(screenshotProblems(png(400, 3000), 'png')[0], /too long and thin/)
   assert.match(screenshotProblems(png(1440, 900), 'jpg')[0], /rename it to \.png/)
   assert.match(screenshotProblems(Buffer.from('not an image'), 'png')[0], /not a PNG, JPEG or WebP/)
+})
+
+test('an icon must be a square PNG or WebP of a usable size', () => {
+  assert.deepEqual(iconProblems(png(512, 512)), [])
+  assert.deepEqual(iconProblems(webp(512, 512)), [])
+  assert.match(iconProblems(jpg(512, 512))[0], /not a PNG or WebP/)
+  assert.match(iconProblems(Buffer.from('<!doctype html>'))[0], /not to a page/)
+  assert.match(iconProblems(png(512, 300))[0], /must be square/)
+  assert.match(iconProblems(png(32, 32))[0], /at least 128 px/)
 })
 
 test('an issue gives at most five screenshots, and only from GitHub attachments', () => {
