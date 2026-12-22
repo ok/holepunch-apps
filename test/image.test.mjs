@@ -55,3 +55,13 @@ test('an issue gives at most five screenshots, and only from GitHub attachments'
   assert.deepEqual(l.screenshots, [1, 2, 3, 4, 5].map(id))
   assert.equal(l.extraScreenshots, 2)
 })
+
+test('the picture for a shared link comes from what the listing has', async () => {
+  const { social } = await import('../lib/apps.js')
+  const wide = { url: '/apps/x/screenshot-2.png', width: 1440, height: 900, shape: 'wide', alt: 'X, screenshot 2' }
+  const tall = { url: '/apps/x/screenshot-1.jpg', width: 600, height: 1304, shape: 'tall', alt: 'X, screenshot 1' }
+  assert.deepEqual(social({ name: 'X', shots: [tall, wide], iconUrl: '/apps/x/icon.png' }), { image: 'https://hpa.zsapping.net/apps/x/screenshot-2.png', width: 1440, height: 900, alt: 'X, screenshot 2', card: 'summary_large_image' })
+  assert.deepEqual(social({ name: 'X', shots: [tall], iconUrl: '/apps/x/icon.png' }), { image: 'https://hpa.zsapping.net/apps/x/icon.png', alt: 'X icon', card: 'summary' })
+  assert.equal(social({ name: 'X', shots: [tall], iconUrl: '/apps/x/icon.svg' }), null)
+  assert.equal(social({ name: 'X', shots: [], iconUrl: null }), null)
+})
