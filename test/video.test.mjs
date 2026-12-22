@@ -13,7 +13,7 @@ test('a video is one YouTube link, in any of its usual forms', () => {
 })
 
 test('anything else is refused, and only the id is ever taken from a link', () => {
-  for (const v of ['http://www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://vimeo.com/123456789', 'https://www.youtube.com/watch?v=short', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ"><script>', 'https://youtube.com.evil.example/watch?v=dQw4w9WgXcQ', 'https://user@www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://www.youtube.com/playlist?list=PL123', 'https://www.youtube.com/@channel', 'javascript:alert(1)', '', 42, ['https://youtu.be/dQw4w9WgXcQ']]) {
+  for (const v of ['http://www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://vimeo.com/123456789', 'https://www.youtube.com/watch?v=short', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ"><script>', 'https://youtube.com.evil.example/watch?v=dQw4w9WgXcQ', 'https://user@www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://www.youtube.com/playlist?list=PL123', 'https://www.youtube.com/embed/videoseries?list=PL123', 'https://www.youtube.com/embed/live_stream?channel=UC123', 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?list=PL123', 'https://www.youtube.com/@channel', 'javascript:alert(1)', '', 42, ['https://youtu.be/dQw4w9WgXcQ']]) {
     assert.equal(videoId(v), null, String(v))
   }
   assert.match(validate({ ...base, video: 'https://vimeo.com/1' }, 'x-app')[0], /one YouTube video/)
