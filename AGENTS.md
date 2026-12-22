@@ -98,5 +98,4 @@ Do not add new `claimed: false` listings unless the maintainer asks for it in th
 
 - A pull request opened by the Submission workflow does not start the Validate workflow by itself (GitHub does not let one workflow's token trigger another). The Submission workflow starts it on the branch it pushes (`gh workflow run`, which is why that job has `actions: write`). `main` requires the `validate` check, so without that step a submitted listing could never be merged.
 - `main` requires a pull request and the `validate` check, for administrators too, but no approving review: with one maintainer GitHub would block every pull request opened under the maintainer's own account. Merging is the approval.
-- The Submission workflow has run on GitHub with a test issue filed from the command line: valid, then edited to be invalid. Two things have still never run: the site's link pre-filling the form in a browser, and the download of an attached icon or screenshot. Expect to fix small things on the first real submission with pictures, and remove this line once one has gone through.
 - The authors of the seed listings have not yet confirmed them.
