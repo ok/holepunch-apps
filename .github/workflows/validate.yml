@@ -3,6 +3,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Started by the Submission workflow for the pull requests it opens, which GitHub does not check by itself.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

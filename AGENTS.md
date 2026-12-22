@@ -82,7 +82,7 @@ Do not add new `claimed: false` listings unless the maintainer asks for it in th
 
 - **Never push to `main` directly.** Work on a branch and open a pull request. Netlify builds a preview for every pull request; that is where work is reviewed.
 - **No commits or pushes unless asked in the current turn.**
-- **Never merge a pull request, and never add anything that merges automatically.** Approval is the maintainer's alone. Do not weaken `CODEOWNERS`, branch protection or the review step.
+- **Never merge a pull request, and never add anything that merges automatically.** Merging is the maintainer's alone, and it is the approval. Do not weaken `CODEOWNERS` or branch protection.
 - **No `Co-Authored-By` trailer.** No statement that an AI wrote something, in content, commits or pull requests. (The site's feature that helps authors use their own AI agent is a product feature and is fine to describe.)
 - **Everything from a submission is untrusted text**: issue bodies, `app.yml` values, images. It reaches scripts through environment variables, never through a shell command line or a workflow expression inside `run:`. Templates escape it; the only formatting allowed through is `code` spans, by the `inline` filter. Images are judged by their first bytes and SVG is never accepted from an issue.
 - **No `pull_request_target` workflows.** GitHub blocks that trigger on public repositories by default, and allowing it is a security setting only the maintainer changes. A workflow that needs to write to a pull request from a fork is not worth it here: do the check by hand instead, as `npm run owner-check` does.
@@ -94,6 +94,7 @@ Do not add new `claimed: false` listings unless the maintainer asks for it in th
 
 ## Known limits
 
-- A pull request opened by the Submission workflow does not start the Validate workflow (GitHub does not let one workflow's token trigger another). The Submission workflow runs the same checks first, and the Netlify build runs them again.
-- The workflows have been dry-run locally but not yet exercised on GitHub. Expect to fix small things on the first real submission, and remove this line once one has gone through.
+- A pull request opened by the Submission workflow does not start the Validate workflow by itself (GitHub does not let one workflow's token trigger another). The Submission workflow starts it on the branch it pushes (`gh workflow run`, which is why that job has `actions: write`). `main` requires the `validate` check, so without that step a submitted listing could never be merged.
+- `main` requires a pull request and the `validate` check, for administrators too, but no approving review: with one maintainer GitHub would block every pull request opened under the maintainer's own account. Merging is the approval.
+- The Submission workflow has run on GitHub with a test issue filed from the command line: valid, then edited to be invalid. Two things have still never run: the site's link pre-filling the form in a browser, and the download of an attached icon or screenshot. Expect to fix small things on the first real submission with pictures, and remove this line once one has gone through.
 - The authors of the seed listings have not yet confirmed them.

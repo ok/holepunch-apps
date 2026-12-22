@@ -61,7 +61,7 @@ const lines = ok
         : `No screenshots were attached. Pages with pictures get noticed: drag up to ${LIMITS.screenshots} into the Screenshots field of this issue, from a desktop or a phone.`, '',
       'To change something, edit this issue: the pull request updates itself.']
   : [`Thanks for submitting. ${problems.length === 1 ? 'One thing needs' : 'A few things need'} fixing before a pull request can be opened:`, '',
-      ...problems.map((p) => `- ${p}`), '', `Edit this issue to fix ${problems.length === 1 ? 'it' : 'them'} and the checks run again. The field rules are at ${SITE.url}/schema/app.json.`]
+      ...problems.map((p) => `- ${p}`), '', `Edit this issue to fix ${problems.length === 1 ? 'it' : 'them'} and the checks run again. What each field means is explained at https://github.com/${SITE.repo}/blob/${SITE.branch}/CONTRIBUTING.md.`]
 fs.writeFileSync(COMMENT_FILE, lines.join('\n') + '\n')
 if (!ok && created) fs.rmSync(folder, { recursive: true, force: true })
 out('ok', ok)
