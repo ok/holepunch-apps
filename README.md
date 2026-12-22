@@ -22,7 +22,7 @@ The site has no backend, no database and no accounts. Everything is files in thi
 
 **Review.** `CODEOWNERS` asks a maintainer to approve every change. Netlify adds a preview of the site to each pull request. To see whether a pull request comes from someone named in the `maintainers` of every listing it changes, run `npm run owner-check -- <number>` on a checkout of `main`. The answer is a hint for the reviewer and approves nothing.
 
-**Site** (`site/`, `lib/`, `npm run build`). Static HTML built with [Eleventy](https://www.11ty.dev/), with the same Netlify set-up as the report. Search, the category filter and the submission form run in the browser and add to pages that work without JavaScript. The site makes no requests to other hosts.
+**Site** (`site/`, `lib/`, `npm run build`). Static HTML built with [Eleventy](https://www.11ty.dev/), with the same Netlify set-up as the report. Search, the category filter and the submission form run in the browser and add to pages that work without JavaScript. The site makes no requests to other hosts, with one exception: a listing's video, which loads a player from `youtube-nocookie.com` only when a visitor presses play.
 
 **Design system** (`ui/`). One stylesheet and one script, lifted from the report so both sites can share them. See [ui/README.md](ui/README.md).
 

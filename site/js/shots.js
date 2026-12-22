@@ -37,9 +37,11 @@ if (links.length && typeof HTMLDialogElement === 'function') {
     return frame
   }
 
+  // One picture element for every screenshot. Changing its address keeps the last picture, and the buttons
+  // below it, in place until the next one has arrived.
+  const img = el('img')
   function picture (a) {
     const from = a.querySelector('img')
-    const img = el('img')
     img.src = a.href
     img.alt = from.alt
     img.width = from.width
@@ -47,12 +49,26 @@ if (links.length && typeof HTMLDialogElement === 'function') {
     return img
   }
 
+  // What the video looks like when the visitor arrives at it with Previous or Next: our own picture and a play button.
+  // Stepping through the pieces must never start YouTube; only pressing play does.
+  function poster (a) {
+    const button = el('button', 'viewer-play')
+    button.type = 'button'
+    const from = a.querySelector('img')
+    if (from) { const p = el('img'); p.src = from.src; p.alt = ''; button.append(p) }
+    button.append(el('span', 'play', 'Play video'))
+    button.setAttribute('aria-label', `Play ${a.dataset.title || 'video'}`)
+    button.addEventListener('click', () => show(at, true))
+    return button
+  }
+
   let at = 0
   // Replacing what is on stage also removes a playing video's frame, which stops it.
-  function show (i) {
+  function show (i, play) {
     at = (i + links.length) % links.length
     const a = links[at]
-    stage.replaceChildren((a.dataset.embed && player(a)) || picture(a))
+    const piece = a.dataset.embed ? ((play && player(a)) || poster(a)) : picture(a)
+    if (stage.firstElementChild !== piece) stage.replaceChildren(piece)
     count.textContent = `${at + 1} of ${links.length}`
     prev.hidden = next.hidden = links.length < 2
   }
@@ -62,7 +78,8 @@ if (links.length && typeof HTMLDialogElement === 'function') {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return
     if (a.dataset.embed && new URL(a.dataset.embed).origin !== PLAYER) return
     e.preventDefault()
-    show(i)
+    // Pressing the video's own play button in the strip is the visitor's choice to watch it.
+    show(i, Boolean(a.dataset.embed))
     box.showModal()
     close.focus()
   }))
@@ -76,5 +93,5 @@ if (links.length && typeof HTMLDialogElement === 'function') {
     if (e.key === 'ArrowRight') show(at + 1)
   })
   // Empty the stage so a video stops, and put the reader back on the piece they opened last.
-  box.addEventListener('close', () => { stage.replaceChildren(); links[at].focus(); links[at].scrollIntoView({ block: 'nearest', inline: 'nearest' }) })
+  box.addEventListener('close', () => { stage.replaceChildren(); img.removeAttribute('src'); links[at].focus(); links[at].scrollIntoView({ block: 'nearest', inline: 'nearest' }) })
 }
