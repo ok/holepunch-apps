@@ -39,20 +39,12 @@ body:
       label: Download, store or source link
       description: An https link to an app store, a download page, npm or your releases.
       placeholder: https://
-  - type: dropdown
+  # A text field, not a dropdown: GitHub fills only text fields from the site's link.
+  - type: input
     id: category
     attributes:
       label: Category
-      options:
-        - Communication
-        - AI
-        - Games
-        - Family
-        - Media
-        - Productivity
-        - Developer tools
-        - Tools
-        - Other
+      description: "One of: Communication, AI, Games, Family, Media, Productivity, Developer tools, Tools, Other."
     validations:
       required: true
   - type: input

@@ -14,7 +14,8 @@ const quote = (v) => JSON.stringify(v)
 
 function update () {
   const v = Object.fromEntries(['name', 'author', 'tagline', 'description', 'pear', 'get', 'built_with', 'license', 'website', 'source', 'video', 'icon'].map((k) => [k, field(k).value.trim()]))
-  const category = field('category')
+  const category = field('category').value
+  const categoryLabel = category && field('category').selectedOptions[0].textContent
   const chosen = platforms().filter((p) => p.checked)
   const pearBad = v.pear !== '' && !isPear(v.pear)
   const getBad = v.get !== '' && !isHttps(v.get)
@@ -29,11 +30,11 @@ function update () {
   $('p-name').textContent = v.name || 'Your app'
   $('p-author').textContent = v.author || 'you'
   $('p-tagline').textContent = v.tagline || 'One line about what it does'
-  $('p-category').textContent = category.selectedOptions[0].textContent
+  $('p-category').textContent = categoryLabel || 'No category yet'
   $('p-platforms').textContent = chosen.length ? chosen.map((p) => p.dataset.label).join(' · ') : 'No platform yet'
   $('p-path').textContent = `apps/${slugify(v.name) || 'your-app'}/app.yml`
 
-  const lines = [`name: ${quote(v.name || 'Your app')}`, `tagline: ${quote(v.tagline || 'One line about what it does')}`, `category: ${category.value}`, `platforms: [${chosen.map((p) => p.value).join(', ')}]`]
+  const lines = [`name: ${quote(v.name || 'Your app')}`, `tagline: ${quote(v.tagline || 'One line about what it does')}`, `category: ${category || '"one from the list"'}`, `platforms: [${chosen.map((p) => p.value).join(', ')}]`]
   if (v.description) lines.push(`description: ${quote(v.description)}`)
   if (v.author) lines.push(`author: ${quote(v.author)}`)
   if (isPear(v.pear)) lines.push(`pear: ${v.pear}`)
@@ -48,7 +49,7 @@ function update () {
   // Field ids of .github/ISSUE_TEMPLATE/submit-app.yml. GitHub fills a field from a query parameter of the same name.
   const link = $('continue')
   const url = new URL(link.href)
-  const params = { title: v.name ? `Submit: ${v.name}` : '', name: v.name, author: v.author, tagline: v.tagline, description: v.description, pear: v.pear, get: v.get, category: category.selectedOptions[0].textContent, platforms: chosen.map((p) => p.dataset.label).join(', '), built_with: list(v.built_with).join(', '), source: v.source, website: v.website, license: v.license, video: v.video, icon: v.icon }
+  const params = { title: v.name ? `Submit: ${v.name}` : '', name: v.name, author: v.author, tagline: v.tagline, description: v.description, pear: v.pear, get: v.get, category: categoryLabel, platforms: chosen.map((p) => p.dataset.label).join(', '), built_with: list(v.built_with).join(', '), source: v.source, website: v.website, license: v.license, video: v.video, icon: v.icon }
   for (const [k, value] of Object.entries(params)) value ? url.searchParams.set(k, value) : url.searchParams.delete(k)
   // GitHub answers a very long address with an error page. Only a long description in a non-Latin script gets there.
   const tooLong = url.href.length > 5000
@@ -69,7 +70,7 @@ function paste () {
     if (['name', 'author', 'tagline', 'description', 'pear', 'get', 'license', 'website', 'source', 'video', 'icon'].includes(key)) { field(key).value = key === 'tagline' ? value.slice(0, 120) : value; found++ }
     else if (key === 'built_with') { field('built_with').value = list(value).join(', '); found++ }
     else if (key === 'category') {
-      const option = [...field('category').options].find((o) => o.value === value.toLowerCase() || o.textContent.toLowerCase() === value.toLowerCase())
+      const option = [...field('category').options].find((o) => o.value && (o.value === value.toLowerCase() || o.textContent.toLowerCase() === value.toLowerCase()))
       if (option) { field('category').value = option.value; found++ }
     } else if (key === 'platforms') {
       const want = list(value).map((x) => x.toLowerCase())

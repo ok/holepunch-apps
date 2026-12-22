@@ -49,8 +49,8 @@ npm start          # local server with live reload
 These are not discoverable from any one file, and getting one without the others breaks submissions silently.
 
 - **A listing field.** `lib/validate.js` (rule and the `KEYS` list) · `schema/app.schema.json` · `lib/issue.js` (`LABELS`, `toListing`) · `.github/ISSUE_TEMPLATE/submit-app.yml` · `site/submit.njk` and `site/js/submit.js` (form, preview, the query parameters, the paste parser) · `lib/prompt.js` · `CONTRIBUTING.md` · a test.
-- **A category or platform.** `lib/config.js` · the `enum` in `schema/app.schema.json` · the dropdown options or the description in the issue form. The site form and the prompt read `lib/config.js` and follow by themselves.
-- **The issue form's labels and ids.** `lib/issue.js` finds fields by their **label text**, and `site/js/submit.js` pre-fills them by their **id**. Rename either and submissions arrive empty with no error.
+- **A category or platform.** `lib/config.js` · the `enum` in `schema/app.schema.json` · the descriptions in the issue form. The site form and the prompt read `lib/config.js` and follow by themselves.
+- **The issue form's labels and ids.** `lib/issue.js` finds fields by their **label text**, and `site/js/submit.js` pre-fills them by their **id**. Rename either and submissions arrive empty with no error. Every field the site fills must be an `input` or a `textarea`: GitHub ignores the link's value for a dropdown.
 - **Size limits and the number of screenshots.** `lib/config.js` holds the numbers. `site/submit.njk` and the prompt read them; the issue form, `CONTRIBUTING.md`, `README.md` and the file-name pattern in `eleventy.config.js` repeat them.
 - **Site name, domain or repository.** `lib/config.js`, the site's share card (`scripts/site-card.html` and the picture made from it), plus the literal addresses in `README.md`, `CONTRIBUTING.md`, `schema/app.schema.json` (`$id`), `.github/ISSUE_TEMPLATE/config.yml` and `.github/CODEOWNERS`.
 
@@ -98,5 +98,4 @@ Do not add new `claimed: false` listings unless the maintainer asks for it in th
 
 - A pull request opened by the Submission workflow does not start the Validate workflow by itself (GitHub does not let one workflow's token trigger another). The Submission workflow starts it on the branch it pushes (`gh workflow run`, which is why that job has `actions: write`). `main` requires the `validate` check, so without that step a submitted listing could never be merged.
 - `main` requires a pull request and the `validate` check, for administrators too, but no approving review: with one maintainer GitHub would block every pull request opened under the maintainer's own account. Merging is the approval.
-- The Submission workflow has run on GitHub with a test issue filed from the command line: valid, then edited to be invalid. Two things have still never run: the site's link pre-filling the form in a browser, and the download of an attached icon or screenshot. Expect to fix small things on the first real submission with pictures, and remove this line once one has gone through.
 - The authors of the seed listings have not yet confirmed them.

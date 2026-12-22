@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { fields, toListing, toYaml, slugify, getLabel, imageType, iconLink } from '../lib/issue.js'
 import { validate } from '../lib/validate.js'
 import { parse } from '../lib/apps.js'
+import { CATEGORIES, PLATFORMS } from '../lib/config.js'
 
 const body = `### App name
 
@@ -102,9 +103,21 @@ test('every field of a listing can be given in both forms and the prompt', () =>
   for (const key of [...Object.keys(JSON.parse(file('schema/app.schema.json')).properties).filter((k) => !setByUs.includes(k)), 'icon']) {
     const input = inputs.find((i) => i.id === key)
     assert.ok(input, `${key} in the issue form`)
+    assert.ok(['input', 'textarea'].includes(input.type), `${key} is a text field, the only kind GitHub fills from a link`)
     assert.ok(key in fields(`### ${input.attributes.label}\n\nx`), `${key} is read from the issue`)
     assert.ok(page.includes(`name="${key}"`), `${key} in the site's form`)
     assert.match(params, new RegExp(`\\b${key}: `), `${key} is passed to GitHub`)
     assert.match(prompt, new RegExp(`^${key}:`, 'm'), `${key} in the prompt`)
+  }
+})
+
+test('a category is read however it is written, and the issue form names them all', () => {
+  const read = (v) => toListing(`### Category\n\n${v}`, { author: 'a', date: '2026-12-21' }).app.category
+  for (const v of ['Developer tools', 'developer tools', 'developer-tools']) assert.equal(read(v), 'developer-tools', v)
+  assert.equal(read('Cooking'), 'Cooking')
+  const inputs = parse(fs.readFileSync(new URL('../.github/ISSUE_TEMPLATE/submit-app.yml', import.meta.url), 'utf8')).body
+  for (const [id, names] of [['category', CATEGORIES], ['platforms', PLATFORMS]]) {
+    const listed = inputs.find((i) => i.id === id).attributes.description.match(/: ([^.]*)\./)[1].split(', ')
+    assert.deepEqual(listed.sort(), Object.values(names).sort())
   }
 })
