@@ -47,9 +47,14 @@ eleventyComputed:
 <section>
 <h2>{% if app.video and app.shots.length %}Video and screenshots{% elif app.video %}Video{% else %}Screenshots{% endif %}</h2>
 {# The video comes first. It is a plain link to YouTube; /js/shots.js plays it over the page instead, and asks nothing of YouTube until then. #}
+<div class="strip">
 <div class="shots" role="group" aria-label="{% if app.video %}Video and screenshots{% else %}Screenshots{% endif %} of {{ app.name }}" tabindex="0">
 {%- if app.video %}<a class="shot-video" href="{{ app.video.watch }}" rel="noopener" data-embed="{{ app.video.embed }}" data-title="{{ app.name }}, video">{% if app.video.poster %}<img src="{{ app.video.poster }}" alt="" loading="lazy">{% endif %}<span class="play"><svg aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-play-label>Watch on YouTube</span></span></a>{% endif %}
 {%- for s in app.shots %}<a class="shot-{{ s.shape }}" href="{{ s.url }}"><img src="{{ s.url }}" alt="{{ s.alt }}" width="{{ s.width }}" height="{{ s.height }}" loading="lazy"></a>{% endfor %}</div>
+{# Shown by /js/shots.js when there is more to see on that side. #}
+<button class="strip-btn strip-prev" type="button" data-strip="prev" aria-label="Show earlier pictures" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+<button class="strip-btn strip-next" type="button" data-strip="next" aria-label="Show more pictures" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
 {% set pieces = app.shots.length + (1 if app.video else 0) %}
 <p class="muted small">{% if pieces > 1 %}Scroll sideways for more. {% endif %}{% if app.shots.length %}Select a picture to see it larger. {% endif %}{% if app.video %}The video is on YouTube: nothing is loaded from YouTube until you choose to watch it.{% endif %}</p>
 </section>
