@@ -1,4 +1,4 @@
-{% macro tile(a, size) %}<span class="tile{% if size %} {{ size }}{% endif %}{% if not a.iconUrl %} tile-{{ a.tone }}{% endif %}" aria-hidden="true">{% if a.iconUrl %}<img src="{{ a.iconUrl }}" alt="" loading="lazy">{% else %}{{ a.initial }}{% endif %}</span>{% endmacro %}
+{% macro tile(a, size) %}<span class="tile{% if size %} {{ size }}{% endif %}{% if a.iconUrl %} tile-img{% else %} tile-{{ a.tone }}{% endif %}" aria-hidden="true">{% if a.iconUrl %}<img src="{{ a.iconUrl }}" alt="" loading="lazy">{% else %}{{ a.initial }}{% endif %}</span>{% endmacro %}
 
 {% macro by(a) %}{% if a.author %}{{ a.author }}{% elif a.maintainers.length %}{{ a.maintainers[0] }}{% else %}unknown{% endif %}{% endmacro %}
 

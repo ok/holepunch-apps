@@ -47,6 +47,7 @@ Added for Holepunch Apps:
 - `.tile` (`.sm`, `.lg`, `.tile-accent`, `.tile-info`): an app icon, or its first letter.
 - `.field`, `.form`, `.pair`, `.checks`, `.hint`: form fields with a label above, a hint below and a status chip.
 - `.cmd`, `pre.code`, `dl.facts`, `.shots`: a command line with a copy button, a code block, a facts list, a strip of screenshots that scrolls sideways (`a.shot-wide` for desktop pictures, `a.shot-tall` for phone ones).
+- `.tile-img`: a `.tile` that holds an author's image instead of a letter. No ground, a hairline border.
 - `dialog.viewer` and `.viewer-bar`: a screenshot shown over the page, with its previous, next and close buttons.
 - `.cover`, inside a `.card`: the picture above a card's text. `.cover-wide` holds one desktop screenshot, `.cover-tall` up to three phone screenshots.
 
