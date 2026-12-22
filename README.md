@@ -47,8 +47,8 @@ npm start          # serve it locally with live reload
 
 These are one-time steps for whoever runs the registry.
 
-1. **GitHub.** In the repository settings, protect `main`: require a pull request, require review from code owners, and require the `Validate` check. Under Actions, allow workflows to create pull requests.
+1. **GitHub.** In the repository settings, protect `main`: require a pull request and the `validate` check, for administrators too, and forbid force pushes and deletion. Do not require an approving review while there is one maintainer: GitHub does not let anyone approve their own pull request, so the maintainer's own changes could never be merged. Merging is the approval. Under Actions, allow workflows to create pull requests. Create the label `submission`: the issue form adds it, and GitHub silently skips a label that does not exist.
 2. **Netlify.** Connect the repository. `netlify.toml` holds the build command and headers. Turn on deploy previews for pull requests, and set the domain to `hpa.zsapping.net`.
 3. **Holepunch repository names.** `data/holepunch-repos.json` decides which "Built with" modules link to Holepunch Report. Refresh it now and then with `npm run sync-repos -- /path/to/holepunch-report/data/repos.json`.
 
-One thing to know: a pull request opened by the `Submission` workflow does not start the `Validate` workflow, because GitHub does not let one workflow's token trigger another. The submission workflow runs the same checks before it opens the pull request, and the Netlify preview build runs them again.
+One thing to know: a pull request opened by the `Submission` workflow does not start the `Validate` workflow by itself, because GitHub does not let one workflow's token trigger another. The submission workflow therefore starts `Validate` on the branch it pushes, which gives the pull request the `validate` check that `main` requires.
