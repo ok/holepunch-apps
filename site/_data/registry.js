@@ -1,5 +1,5 @@
 import { build } from '../../lib/apps.js'
-import { SITE, CATEGORIES, PLATFORMS, LIMITS } from '../../lib/config.js'
+import { SITE, CATEGORIES, PLATFORMS, LIMITS, deployedUrl } from '../../lib/config.js'
 import { PROMPT } from '../../lib/prompt.js'
 
 export default () => {
@@ -34,8 +34,9 @@ ${newest.map((a) => `<entry>
   return {
     ...data,
     site: SITE,
+    deployed: deployedUrl(),
     prompt: PROMPT,
-    card: { image: `${SITE.url}/icons/card.png`, width: 1200, height: 630, alt: `${SITE.name}: apps built on the Holepunch stack`, card: 'summary_large_image' },
+    card: { image: `${deployedUrl()}/icons/card.png`, width: 1200, height: 630, alt: `${SITE.name}: apps built on the Holepunch stack`, card: 'summary_large_image' },
     limits: { screenshots: LIMITS.screenshots, screenshotKb: LIMITS.screenshot / 1024, iconKb: LIMITS.icon / 1024 },
     categoryOptions: Object.entries(CATEGORIES).map(([id, name]) => ({ id, name })),
     platformOptions: Object.entries(PLATFORMS).map(([id, name]) => ({ id, name })),
