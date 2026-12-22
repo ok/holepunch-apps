@@ -19,6 +19,7 @@ tagline: "Shared notebooks that sync between your devices without a server."
 description: |
   Optional. Plain paragraphs, 1,200 characters at most.
   `code` spans are the only formatting.
+author: "Orchard Labs"          # optional, the person or organisation shown; else the first maintainer
 category: productivity          # communication, ai, games, family, media, productivity, developer-tools, tools, other
 platforms: [desktop, ios]       # desktop, ios, android, terminal, web
 pear: pear://your-app-link      # give `pear`, `get`, or both
