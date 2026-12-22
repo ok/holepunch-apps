@@ -16,6 +16,11 @@ body:
     validations:
       required: true
   - type: input
+    id: author
+    attributes:
+      label: Author
+      description: Optional. The person or organisation shown as the app's author, 60 characters at most. Left empty, your GitHub name is shown.
+  - type: input
     id: tagline
     attributes:
       label: One-line description
@@ -70,6 +75,12 @@ body:
     attributes:
       label: Source repository
       description: An https link to the source code, if it is public.
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      description: Optional. An https link to the app's own website.
+      placeholder: https://
   - type: input
     id: license
     attributes:

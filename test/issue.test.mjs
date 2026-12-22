@@ -1,4 +1,5 @@
 import test from 'node:test'
+import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import { fields, toListing, toYaml, slugify, getLabel, imageType, iconLink } from '../lib/issue.js'
 import { validate } from '../lib/validate.js'
@@ -83,4 +84,27 @@ test('an icon can be a link', () => {
     assert.equal(read(bad).iconUnread, true, bad)
   }
   assert.equal(read('_No response_').iconUnread, false)
+})
+
+test('author and website reach the listing', () => {
+  const l = toListing(body + '\n### Author\n\nOrchard Labs\n\n### Website\n\nhttps://example.com', { author: 'someone', date: '2026-12-21' })
+  assert.equal(l.app.author, 'Orchard Labs')
+  assert.equal(l.app.website, 'https://example.com')
+  assert.deepEqual(validate(l.app, l.slug), [])
+})
+
+test('every field of a listing can be given in both forms and the prompt', () => {
+  const file = (f) => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')
+  const [template, page, script, prompt] = ['.github/ISSUE_TEMPLATE/submit-app.yml', 'site/submit.njk', 'site/js/submit.js', 'lib/prompt.js'].map(file)
+  const params = /const params = \{(.*)\}/.exec(script)[1]
+  const setByUs = ['maintainers', 'added', 'claimed']
+  const inputs = parse(template).body
+  for (const key of [...Object.keys(JSON.parse(file('schema/app.schema.json')).properties).filter((k) => !setByUs.includes(k)), 'icon']) {
+    const input = inputs.find((i) => i.id === key)
+    assert.ok(input, `${key} in the issue form`)
+    assert.ok(key in fields(`### ${input.attributes.label}\n\nx`), `${key} is read from the issue`)
+    assert.ok(page.includes(`name="${key}"`), `${key} in the site's form`)
+    assert.match(params, new RegExp(`\\b${key}: `), `${key} is passed to GitHub`)
+    assert.match(prompt, new RegExp(`^${key}:`, 'm'), `${key} in the prompt`)
+  }
 })
