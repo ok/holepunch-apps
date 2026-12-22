@@ -49,15 +49,15 @@ function update () {
   link.href = url.href
 }
 
-// Reads "key: value" lines from an agent's answer. Unknown lines are ignored; nothing is run or fetched.
+// Reads "key: value" lines from an agent's answer. A # starts a comment only after a space and outside quotes, as in YAML. Unknown lines are ignored; nothing is run or fetched.
 function paste () {
   const text = $('paste').value
   let found = 0
   for (const line of text.split('\n')) {
-    const m = /^\s*([a-z_]+)\s*:\s*(.*?)\s*(#.*)?$/.exec(line)
+    const m = /^\s*([a-z_]+)\s*:\s*("(?:[^"\\]|\\.)*"|'[^']*'|[^#\s].*?)?(?:\s+#.*)?\s*$/.exec(line)
     if (!m || !m[2]) continue
     const key = m[1]
-    const value = m[2].replace(/^["']|["']$/g, '')
+    const value = m[2].replace(/^["']|["']$/g, '').replace(/\\(["\\])/g, '$1').replace(/\\n/g, '\n')
     if (['name', 'tagline', 'pear', 'get', 'license', 'source', 'video', 'icon'].includes(key)) { field(key).value = key === 'tagline' ? value.slice(0, 120) : value; found++ }
     else if (key === 'built_with') { field('built_with').value = list(value).join(', '); found++ }
     else if (key === 'category') {
