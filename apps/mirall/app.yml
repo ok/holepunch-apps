@@ -1,0 +1,38 @@
+name: Mirall
+tagline: Send huge files and folders directly between computers, end-to-end encrypted, with no cloud and no accounts.
+description: Mirall moves files of any size, up to terabytes, directly between the computers of people who share a private space. You create a space, send an invite and approve who joins; members then download the files they want or mirror a whole folder that stays in sync. Files are shared in place without a second copy, and interrupted transfers resume where they stopped. It is built for people who work with very large files and need them to stay private.
+author: Oliver Kohl
+category: tools
+platforms:
+  - desktop
+  - terminal
+get:
+  - label: Download
+    url: https://mirall.app
+source: https://github.com/ok/mirall
+website: https://mirall.app
+license: AGPL-3.0-or-later
+video: https://www.youtube.com/watch?v=0D1YFgoXdLU
+built_with:
+  - pear-runtime
+  - hypercore
+  - hyperbee
+  - corestore
+  - hyperswarm
+  - blind-relay
+  - hypercore-crypto
+  - hypercore-id-encoding
+  - compact-encoding
+  - bare-channel
+  - bare-fs
+  - bare-http1
+  - bare-https
+  - bare-os
+  - bare-path
+  - bare-pipe
+  - bare-semver
+  - bare-signals
+  - bare-thread
+maintainers:
+  - ok
+added: 2026-12-22
