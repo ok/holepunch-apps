@@ -5,7 +5,8 @@ import path from 'node:path'
 import { toListing, toYaml } from '../lib/issue.js'
 import { imageType, iconProblems, screenshotProblems } from '../lib/image.js'
 import { download } from '../lib/download.js'
-import { validate, SLUG } from '../lib/validate.js'
+import { videoPicture } from '../lib/video.js'
+import { validate, videoId, SLUG } from '../lib/validate.js'
 import { read } from '../lib/apps.js'
 import { SITE, LIMITS } from '../lib/config.js'
 
@@ -20,6 +21,7 @@ const problems = validate(app, slug)
 const folder = path.join(root, 'apps', slug)
 let created = false
 let shots = 0
+let poster = false
 
 if (listing.iconUnread) problems.push('The Icon field has no picture and no https link in it. Add one, or leave the field empty.')
 
@@ -42,6 +44,9 @@ if (!problems.length) {
       if (name !== 'icon') shots++
     } catch (err) { problems.push(`The ${name.replace('-', ' ')} ${err.message}.`) }
   }
+  // The picture is a nicety: the author can do nothing about YouTube not having one, so it never fails a submission.
+  const picture = app.video && await videoPicture(videoId(app.video))
+  if (picture) { fs.writeFileSync(path.join(folder, `video.${imageType(picture)}`), picture); poster = true }
   const { errors } = read()
   problems.push(...errors.filter((e) => !problems.includes(e)))
 }
@@ -56,6 +61,7 @@ const lines = ok
       shots
         ? `${shots === 1 ? 'One screenshot was' : `${shots} screenshots were`} added${listing.extraScreenshots ? `. Only the first ${LIMITS.screenshots} are used` : ''}.`
         : `No screenshots were attached. Pages with pictures get noticed: drag up to ${LIMITS.screenshots} into the Screenshots field of this issue, from a desktop or a phone.`, '',
+      ...(app.video ? [poster ? "Your video's thumbnail on YouTube is shown behind its play button." : 'No thumbnail could be fetched for your video, so its play button is shown on a plain panel.', ''] : []),
       'To change something, edit this issue: the pull request updates itself.']
   : [`Thanks for submitting. ${problems.length === 1 ? 'One thing needs' : 'A few things need'} fixing before a pull request can be opened:`, '',
       ...problems.map((p) => `- ${p}`), '', `Edit this issue to fix ${problems.length === 1 ? 'it' : 'them'} and the checks run again. What each field means is explained at https://github.com/${SITE.repo}/blob/${SITE.branch}/CONTRIBUTING.md.`]

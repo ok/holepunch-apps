@@ -8,6 +8,7 @@
     "build": "node scripts/validate.mjs && eleventy",
     "start": "eleventy --serve",
     "sync-repos": "node scripts/sync-repos.mjs",
+    "video-picture": "node scripts/video-picture.mjs",
     "owner-check": "node scripts/owner-check.mjs"
   },
   "dependencies": {

@@ -16,7 +16,7 @@ The site has no backend, no database and no accounts. Everything is files in thi
 
 **Listings** (`apps/`). One folder per app: `app.yml`, plus an optional icon and up to five screenshots. The rules are in `lib/validate.js`, and published for other tools as `schema/app.schema.json`.
 
-**Submission** (`.github/`). The form on the site sends nothing to the site. It opens a pre-filled GitHub issue (`ISSUE_TEMPLATE/submit-app.yml`). The `Submission` workflow reads the issue, checks it, copies in the icon and screenshots, and opens a pull request that adds the listing. If something is wrong it says so in a comment on the issue, and runs again when the issue is edited.
+**Submission** (`.github/`). The form on the site sends nothing to the site. It opens a pre-filled GitHub issue (`ISSUE_TEMPLATE/submit-app.yml`). The `Submission` workflow reads the issue, checks it, copies in the icon, the screenshots and the video's thumbnail, and opens a pull request that adds the listing. If something is wrong it says so in a comment on the issue, and runs again when the issue is edited.
 
 **Checks** (`npm run validate`, `npm test`). Required fields, link forms, image sizes, unknown files and duplicates. They run on every pull request and again in the Netlify build, so a listing that is not valid cannot be deployed.
 

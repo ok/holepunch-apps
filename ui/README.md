@@ -46,9 +46,10 @@ Added for Holepunch Apps:
 - `.btn-primary`: one filled button per page, for the main action. `.btn[aria-pressed="true"]` looks the same, for filter buttons.
 - `.tile` (`.sm`, `.lg`, `.tile-accent`, `.tile-info`): an app icon, or its first letter.
 - `.field`, `.form`, `.pair`, `.checks`, `.hint`: form fields with a label above, a hint below and a status chip.
-- `.cmd`, `pre.code`, `dl.facts`, `.shots`: a command line with a copy button, a code block, a facts list, a strip of screenshots that scrolls sideways (`a.shot-wide` for desktop pictures, `a.shot-tall` for phone ones).
+- `.cmd`, `pre.code`, `dl.facts`, `.shots`: a command line with a copy button, a code block, a facts list, a strip of screenshots that scrolls sideways, all of one height (`--shot-h`) and each as wide as its shape makes it (`a.shot-wide` for desktop pictures, `a.shot-tall` for phone ones).
 - `.tile-img`: a `.tile` that holds an author's image instead of a letter. No ground, a hairline border.
-- `a.shot-video` (with `.play` inside): a listing's video as the first piece of the `.shots` strip, a 16:9 panel with a play button.
+- `.strip` around `.shots`, with `.strip-btn.strip-prev` and `.strip-btn.strip-next`: round arrow buttons over the ends of the strip. The one place an arrow stands without text, so each needs an `aria-label`.
+- `a.shot-video` (with `.play` inside): a listing's video as the first piece of the `.shots` strip, a 16:9 panel with a play button over the video's thumbnail.
 - `.ico`: an 18 px icon inside a `.btn`, or inside a `.withico` label. Always beside text, never alone.
 - `dialog.viewer` and `.viewer-bar`: a screenshot shown over the page, with its previous, next and close buttons.
 - `.cover`, inside a `.card`: the picture above a card's text. `.cover-wide` holds one desktop screenshot, `.cover-tall` up to three phone screenshots.

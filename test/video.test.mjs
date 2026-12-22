@@ -23,3 +23,16 @@ test('the issue form carries the video into the listing', () => {
   const l = toListing('### App name\n\nX App\n\n### Video\n\nhttps://youtu.be/dQw4w9WgXcQ\n', { author: 'a', date: '2026-12-22' })
   assert.equal(l.app.video, 'https://youtu.be/dQw4w9WgXcQ')
 })
+
+test("a video's picture is the largest thumbnail YouTube has", async () => {
+  const { videoPicture } = await import('../lib/video.js')
+  const picture = Buffer.alloc(33)
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(picture)
+  picture.write('IHDR', 12, 'latin1'); picture.writeUInt32BE(480, 16); picture.writeUInt32BE(360, 20)
+  const asked = []
+  const has = (name) => async (url) => { asked.push(url); return url.endsWith(name) ? new Response(picture) : new Response('no', { status: 404 }) }
+  assert.deepEqual(await videoPicture('dQw4w9WgXcQ', has('/hqdefault.webp')), picture)
+  assert.equal(asked[0], 'https://i.ytimg.com/vi_webp/dQw4w9WgXcQ/maxresdefault.webp')
+  assert.equal(asked.length, 3)
+  assert.equal(await videoPicture('dQw4w9WgXcQ', has('nothing')), null)
+})

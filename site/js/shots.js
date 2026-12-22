@@ -1,6 +1,41 @@
 // Opens a screenshot, or the listing's video, over the page instead of leaving it.
 // Without this script a picture is a plain link to the image and the video a plain link to YouTube.
 // Nothing is asked of YouTube until the visitor opens the video; then one frame is loaded from youtube-nocookie.com.
+
+// The arrow buttons over the strip. Each press brings the first piece that is cut off, or out of sight, into full view.
+const strip = document.querySelector('.strip .shots')
+if (strip) {
+  const [prev, next] = ['prev', 'next'].map((d) => strip.parentElement.querySelector(`[data-strip=${d}]`))
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  const pieces = () => {
+    const edge = strip.getBoundingClientRect().left - strip.scrollLeft
+    return [...strip.children].map((a) => { const r = a.getBoundingClientRect(); return { left: r.left - edge, right: r.right - edge } })
+  }
+  const go = (left) => strip.scrollTo({ left, behavior: calm.matches ? 'auto' : 'smooth' })
+  next.addEventListener('click', () => {
+    const p = pieces().find((x) => x.left > strip.scrollLeft + 2 && x.right > strip.scrollLeft + strip.clientWidth + 2)
+    go(p ? p.left : strip.scrollWidth)
+  })
+  prev.addEventListener('click', () => {
+    const before = pieces().filter((x) => x.left < strip.scrollLeft - 2)
+    const last = before.at(-1)
+    // Go back as far as keeps that piece in full view, starting on a whole piece.
+    if (last) go((before.find((x) => x.left >= last.right - strip.clientWidth - 2) || last).left)
+  })
+  function ends () {
+    const focused = document.activeElement
+    prev.hidden = next.hidden = false
+    prev.disabled = strip.scrollLeft <= 2
+    next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2
+    // A button that disappears under a keyboard user hands over to the other one.
+    if (focused === prev && prev.disabled) next.focus()
+    if (focused === next && next.disabled) prev.focus()
+  }
+  strip.addEventListener('scroll', ends, { passive: true })
+  new ResizeObserver(ends).observe(strip)
+  ends()
+}
+
 const links = [...document.querySelectorAll('.shots a')]
 const PLAYER = 'https://www.youtube-nocookie.com'
 if (links.length && typeof HTMLDialogElement === 'function') {
@@ -49,7 +84,7 @@ if (links.length && typeof HTMLDialogElement === 'function') {
     return img
   }
 
-  // What the video looks like when the visitor arrives at it with Previous or Next: our own picture and a play button.
+  // What the video looks like when the visitor arrives at it with Previous or Next: our copy of its thumbnail and a play button.
   // Stepping through the pieces must never start YouTube; only pressing play does.
   function poster (a) {
     const button = el('button', 'viewer-play')
