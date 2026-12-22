@@ -29,7 +29,7 @@ npm start          # local server with live reload
 | `lib/issue.js` | Turns a submission issue's body into a listing. |
 | `lib/image.js` | Reads an image's kind and pixel size from its bytes; the rules for a screenshot. |
 | `lib/prompt.js` | The prompt authors give their own AI agent. |
-| `scripts/` | `validate`, `issue-to-listing` (run by the Submission workflow), `owner-update`, `sync-repos`. |
+| `scripts/` | `validate`, `issue-to-listing` (run by the Submission workflow), `owner-check` (run by the reviewer, by hand), `sync-repos`. |
 | `schema/app.schema.json` | The rules again, as JSON Schema, for other tools. |
 | `site/` | Templates, browser scripts, icons. `site/_data/registry.js` also writes the data files. |
 | `ui/` | The design system shared with Holepunch Report. |
@@ -59,6 +59,7 @@ A pull request that adds or changes a listing is approved by a maintainer, by ha
 - **Check `built_with` against the app itself.** Open the app's `package.json` or equivalent and confirm at least one module from the stack is a real dependency. An app with none is not eligible, whatever its name says. (GGNORE Roller was proposed at launch and left out for exactly this reason.)
 - **Never write a claim about an app that you have not found in its own source or its own pages.** Taglines and descriptions are the author's words, or a plain summary of them. Do not add capability, security or privacy claims.
 - **Follow every link.** The checks look at the form of a link, not where it leads.
+- **For a change to an existing listing, run `npm run owner-check -- <number>`** on a checkout of `main`. It says whether the pull request's author is named in the `maintainers` of every listing changed. It is a hint, not approval.
 - **The submitter should be the author** or have their say-so. For a first submission, the GitHub account should have some visible tie to the app.
 - A listing is not a safety audit, and nothing on the site may suggest it is.
 
@@ -83,7 +84,7 @@ Do not add new `claimed: false` listings unless the maintainer asks for it in th
 - **Never merge a pull request, and never add anything that merges automatically.** Approval is the maintainer's alone. Do not weaken `CODEOWNERS`, branch protection or the review step.
 - **No `Co-Authored-By` trailer.** No statement that an AI wrote something, in content, commits or pull requests. (The site's feature that helps authors use their own AI agent is a product feature and is fine to describe.)
 - **Everything from a submission is untrusted text**: issue bodies, `app.yml` values, images. It reaches scripts through environment variables, never through a shell command line or a workflow expression inside `run:`. Templates escape it; the only formatting allowed through is `code` spans, by the `inline` filter. Images are judged by their first bytes and SVG is never accepted from an issue.
-- **`pull_request_target` workflows never check out or run the pull request's code.** `owner-update.yml` runs the base branch's script on a list of file names only. Keep it that way.
+- **No `pull_request_target` workflows.** GitHub blocks that trigger on public repositories by default, and allowing it is a security setting only the maintainer changes. A workflow that needs to write to a pull request from a fork is not worth it here: do the check by hand instead, as `npm run owner-check` does.
 - **Workflows start with `permissions: {}`** and each job asks for the least it needs.
 - **No requests to other hosts from any page.** No analytics, cookies, web fonts, embeds or third-party scripts. The content security policy in `netlify.toml` enforces this; do not loosen it. No inline scripts or inline styles either, for the same reason.
 - **Pages work without JavaScript.** Search, the filter and the form builder add to a page that is already usable; anything they reveal starts `hidden` and has a fallback.

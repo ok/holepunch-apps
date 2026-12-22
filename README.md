@@ -20,7 +20,7 @@ The site has no backend, no database and no accounts. Everything is files in thi
 
 **Checks** (`npm run validate`, `npm test`). Required fields, link forms, image sizes, unknown files and duplicates. They run on every pull request and again in the Netlify build, so a listing that is not valid cannot be deployed.
 
-**Review.** `CODEOWNERS` asks a maintainer to approve every change. Netlify adds a preview of the site to each pull request. A pull request from someone named in a listing's `maintainers` gets the label "owner update", which is a hint for the reviewer and approves nothing.
+**Review.** `CODEOWNERS` asks a maintainer to approve every change. Netlify adds a preview of the site to each pull request. To see whether a pull request comes from someone named in the `maintainers` of every listing it changes, run `npm run owner-check -- <number>` on a checkout of `main`. The answer is a hint for the reviewer and approves nothing.
 
 **Site** (`site/`, `lib/`, `npm run build`). Static HTML built with [Eleventy](https://www.11ty.dev/), with the same Netlify set-up as the report. Search, the category filter and the submission form run in the browser and add to pages that work without JavaScript. The site makes no requests to other hosts.
 
